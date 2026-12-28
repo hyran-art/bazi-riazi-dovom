@@ -35,7 +35,7 @@ self.addEventListener('fetch', event => {
       const pageUrl = new URL('./index.html', self.registration.scope).href;
       try {
         const response = await fetch(request, { cache: 'no-store' });
-        if (response && response.ok) await cache.put(pageUrl, response.clone());
+        if (response && response.ok) await cache.put(request.url, response.clone());
         return response;
       } catch (error) {
         const requestedUrl = new URL(request.url);
