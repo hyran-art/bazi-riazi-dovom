@@ -2308,5 +2308,38 @@
     }
   </script>
 
+
+  <style>
+    #suite-pwa-tools{position:fixed;z-index:9999;left:12px;bottom:12px;display:flex;gap:7px;align-items:center;direction:rtl;font-family:inherit;flex-wrap:wrap}
+    #suite-pwa-install{display:none;border:0;border-radius:999px;padding:10px 14px;background:#7c52aa;color:#fff;font:700 13px inherit;box-shadow:0 4px 16px #0002;cursor:pointer}
+    #suite-pwa-status{border-radius:999px;padding:7px 10px;background:#fff;color:#51334f;border:1px solid #dcc8e0;font-size:11px;box-shadow:0 3px 12px #0001}
+  </style>
+  <div id="suite-pwa-tools" aria-live="polite">
+    <span id="suite-pwa-status">در حال بررسی اتصال…</span>
+    <button id="suite-pwa-install" type="button">نصب مجموعه بازی‌ها</button>
+  </div>
+  <script>
+    (function(){
+      const status=document.getElementById('suite-pwa-status');
+      const installBtn=document.getElementById('suite-pwa-install');
+      function showStatus(){status.textContent=navigator.onLine?'آنلاین':'آفلاین';}
+      window.addEventListener('online',showStatus);
+      window.addEventListener('offline',showStatus);
+      showStatus();
+      let deferredPrompt=null;
+      window.addEventListener('beforeinstallprompt',function(event){
+        event.preventDefault(); deferredPrompt=event; installBtn.style.display='inline-block';
+      });
+      installBtn.addEventListener('click',async function(){
+        if(!deferredPrompt)return;
+        deferredPrompt.prompt(); await deferredPrompt.userChoice;
+        deferredPrompt=null; installBtn.style.display='none';
+      });
+      window.addEventListener('appinstalled',function(){
+        installBtn.style.display='none'; status.textContent='مجموعه بازی‌ها نصب شد 🌟';
+      });
+    })();
+  </script>
+
 </body>
 </html>
