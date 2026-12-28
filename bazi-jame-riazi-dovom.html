@@ -1058,6 +1058,7 @@
           <div>
             <h2 class="brand-title" id="hub-greeting">سلام! یک فصل را انتخاب کن</h2>
             <p class="brand-sub" id="hub-overall-summary">مجموع پیشرفت: ۰ از ۱۶۰ سوال حل شده</p>
+            <p class="brand-sub" style="margin-top:6px;color:var(--primary);font-weight:800;">همهٔ ۸ فصل از ابتدا باز هستند؛ می‌توانی هر فصلی را مستقل و به دلخواه انتخاب کنی.</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
             <button type="button" class="btn btn-ghost" onclick="changeStudentName()">
@@ -1143,7 +1144,7 @@
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md);">
         <button type="button" class="btn btn-primary" onclick="goHomeHub()">
           <i data-lucide="layout-grid" width="18" height="18" aria-hidden="true"></i>
-          <span>انتخاب فصل بعدی</span>
+          <span>بازگشت به انتخاب فصل‌ها</span>
         </button>
         <button type="button" class="btn btn-ghost" onclick="replayCurrentChapter()">
           <i data-lucide="refresh-cw" width="18" height="18" aria-hidden="true"></i>
@@ -2105,6 +2106,8 @@
     }
 
     function openChapter(chId) {
+      // هر فصل مستقل است؛ ورود به آن به تکمیل فصل‌های دیگر وابسته نیست.
+      if (!QUESTION_BANK[chId]) return;
       activeChapterId = chId;
       const chState = ensureChapterState(chId);
       const questions = QUESTION_BANK[chId];
