@@ -1,6 +1,7 @@
-const CACHE_NAME = 'bazi-riazi-fasl4-v3';
+const CACHE_NAME = 'bazi-riazi-suite-v4';
 const CORE_ASSETS = [
   new URL('./index.html', self.registration.scope).href,
+  new URL('./bazi-jame-riazi-dovom.html', self.registration.scope).href,
   new URL('./manifest.webmanifest', self.registration.scope).href,
   new URL('./icon.svg', self.registration.scope).href
 ];
@@ -17,7 +18,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(key => key.startsWith('bazi-riazi-fasl4-') && key !== CACHE_NAME)
+        keys.filter(key => (key.startsWith('bazi-riazi-fasl4-') || key.startsWith('bazi-riazi-suite-')) && key !== CACHE_NAME)
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
@@ -37,8 +38,10 @@ self.addEventListener('fetch', event => {
         if (response && response.ok) await cache.put(pageUrl, response.clone());
         return response;
       } catch (error) {
+        const requestedUrl = new URL(request.url);
+        const cachedRequestedPage = await cache.match(requestedUrl.href);
         const cachedPage = await cache.match(pageUrl);
-        return cachedPage || Response.error();
+        return cachedRequestedPage || cachedPage || Response.error();
       }
     })());
     return;
