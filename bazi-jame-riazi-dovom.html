@@ -1155,7 +1155,7 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div>کلاس دوم خانم حیدری دبستان چاوشی • آموزش تعاملی ریاضی پایه دوم دبستان</div>
-      <div class="footer-brand-tag">hyranai</div>
+      <div class="footer-brand-tag">hyran-art</div>
     </footer>
   </div>
 
@@ -2326,6 +2326,22 @@
       window.addEventListener('online',showStatus);
       window.addEventListener('offline',showStatus);
       showStatus();
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function(){
+          status.textContent = 'در حال آماده‌سازی نسخه آفلاین…';
+          navigator.serviceWorker.register('./service-worker.js')
+            .then(function(){ return navigator.serviceWorker.ready; })
+            .then(async function(){
+              const cachedPage = window.caches
+                ? await caches.match(new URL('./bazi-jame-riazi-dovom.html', location.href).href)
+                : null;
+              status.textContent = cachedPage
+                ? 'نسخه آفلاین ذخیره شد ✓'
+                : 'ذخیره آفلاین کامل نشد؛ صفحه را دوباره بارگذاری کن';
+            })
+            .catch(function(){ status.textContent = 'ذخیره آفلاین انجام نشد'; });
+        });
+      }
       let deferredPrompt=null;
       window.addEventListener('beforeinstallprompt',function(event){
         event.preventDefault(); deferredPrompt=event; installBtn.style.display='inline-block';
