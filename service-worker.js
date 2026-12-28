@@ -31,14 +31,15 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cachedPage = await cache.match(new URL('./index.html', self.registration.scope).href);
-      if (!self.navigator?.onLine && cachedPage) return cachedPage;
+      const pageUrl = new URL('./index.html', self.registration.scope).href;
+      const cachedPage = await cache.match(pageUrl);
+      if (cachedPage) return cachedPage;
       try {
         const response = await fetch(request);
-        if (response && response.ok) await cache.put(new URL('./index.html', self.registration.scope).href, response.clone());
+        if (response && response.ok) await cache.put(pageUrl, response.clone());
         return response;
       } catch (error) {
-        return cachedPage || Response.error();
+        return Response.error();
       }
     })());
     return;
