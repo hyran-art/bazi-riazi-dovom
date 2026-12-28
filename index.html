@@ -2680,9 +2680,20 @@
       showStatus();
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function(){
-          navigator.serviceWorker.register('./service-worker.js').then(function(){
-            status.textContent = navigator.onLine ? 'آماده استفاده آفلاین' : 'آفلاین';
-          }).catch(function(){ status.textContent = navigator.onLine ? 'آنلاین' : 'آفلاین'; });
+          status.textContent = 'در حال آماده‌سازی نسخه آفلاین…';
+          navigator.serviceWorker.register('./service-worker.js')
+            .then(function(){ return navigator.serviceWorker.ready; })
+            .then(async function(){
+              const cachedPage = window.caches
+                ? await caches.match(new URL('./index.html', location.href).href)
+                : null;
+              status.textContent = cachedPage
+                ? 'نسخه آفلاین ذخیره شد ✓'
+                : 'ذخیره آفلاین کامل نشد؛ صفحه را دوباره بارگذاری کن';
+            })
+            .catch(function(){
+              status.textContent = 'ذخیره آفلاین انجام نشد';
+            });
         });
       }
       let deferredPrompt = null;
