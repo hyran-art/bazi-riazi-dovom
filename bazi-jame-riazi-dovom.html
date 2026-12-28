@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c2207f">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>ماجراجویی ریاضی پایه دوم دبستان | کلاس دوم خانم حیدری دبستان چاوشی</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Sticker base palette */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+      --glass-surface: rgba(255, 255, 255, 0.72);
+      --glass-surface-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.78);
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Outlines */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Active Chapter Accents (Default: Sticker Pink/Grape/Sky) */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #fbd4ec;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --star-gold: #eab308;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Ambient mesh gradients */
+      --bg-mesh-1: rgba(240, 128, 192, 0.28);
+      --bg-mesh-2: rgba(0, 150, 204, 0.2);
+      --bg-mesh-3: rgba(124, 82, 170, 0.16);
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-body: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'DM Sans', sans-serif;
+
+      /* Type scale (Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      /* Radii */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Sticker Tinted Shadows & Glass */
+      --shadow-accent: 0 10px 28px rgba(194, 32, 127, 0.18);
+      --shadow-accent-deep: 0 14px 34px rgba(194, 32, 127, 0.28);
+      --shadow-secondary: 0 8px 22px rgba(124, 82, 170, 0.18);
+      --shadow-tertiary: 0 8px 22px rgba(0, 150, 204, 0.18);
+      --shadow-glass: 0 12px 32px rgba(46, 26, 40, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Per-chapter badge colors */
+      --ch1-color: #c2207f;
+      --ch2-color: #0284c7;
+      --ch3-color: #7c3aed;
+      --ch4-color: #0d9488;
+      --ch5-color: #d97706;
+      --ch6-color: #e11d48;
+      --ch7-color: #4f46e5;
+      --ch8-color: #15803d;
+    }
+
+    /* Distinct Chapter Themes */
+    body[data-theme="ch1"] {
+      --background: #fef6fb;
+      --primary: #c2207f;
+      --primary-container: #fce0f1;
+      --secondary: #7c52aa;
+      --tertiary: #0096cc;
+      --focus: #c2207f;
+      --bg-mesh-1: rgba(240, 128, 192, 0.32);
+      --bg-mesh-2: rgba(0, 150, 204, 0.2);
+      --shadow-accent: 0 10px 28px rgba(194, 32, 127, 0.2);
+      --shadow-accent-deep: 0 14px 34px rgba(194, 32, 127, 0.32);
+    }
+    body[data-theme="ch2"] {
+      --background: #f3faff;
+      --primary: #0369a1;
+      --primary-container: #d8f0fe;
+      --secondary: #0096cc;
+      --tertiary: #7c52aa;
+      --focus: #0369a1;
+      --bg-mesh-1: rgba(56, 189, 248, 0.28);
+      --bg-mesh-2: rgba(124, 82, 170, 0.16);
+      --shadow-accent: 0 10px 28px rgba(3, 105, 161, 0.2);
+      --shadow-accent-deep: 0 14px 34px rgba(3, 105, 161, 0.3);
+    }
+    body[data-theme="ch3"] {
+      --background: #f8f5ff;
+      --primary: #6d28d9;
+      --primary-container: #ede3ff;
+      --secondary: #c2207f;
+      --tertiary: #0096cc;
+      --focus: #6d28d9;
+      --bg-mesh-1: rgba(167, 139, 250, 0.3);
+      --bg-mesh-2: rgba(244, 114, 182, 0.2);
+      --shadow-accent: 0 10px 28px rgba(109, 40, 217, 0.2);
+      --shadow-accent-deep: 0 14px 34px rgba(109, 40, 217, 0.3);
+    }
+    body[data-theme="ch4"] {
+      --background: #f2fcfb;
+      --primary: #0f766e;
+      --primary-container: #ccf4ef;
+      --secondary: #0284c7;
+      --tertiary: #d97706;
+      --focus: #0f766e;
+      --bg-mesh-1: rgba(45, 212, 191, 0.28);
+      --bg-mesh-2: rgba(56, 189, 248, 0.2);
+      --shadow-accent: 0 10px 28px rgba(15, 118, 110, 0.2);
+      --shadow-accent-deep: 0 14px 34px rgba(15, 118, 110, 0.3);
+    }
+    body[data-theme="ch5"] {
+      --background: #fffaf0;
+      --primary: #b45309;
+      --primary-container: #fde8c8;
+      --secondary: #d97706;
+      --tertiary: #0f766e;
+      --focus: #b45309;
+      --bg-mesh-1: rgba(251, 191, 36, 0.3);
+      --bg-mesh-2: rgba(249, 115, 22, 0.18);
+      --shadow-accent: 0 10px 28px rgba(180, 83, 9, 0.2);
+      --shadow-accent-deep: 0 14px 34px rgba(180, 83, 9, 0.3);
+    }
+    body[data-theme="ch6"] {
+      --background: #fff5f7;
+      --primary: #be123c;
+      --primary-container: #ffdce5;
+      --secondary: #7c3aed;
+      --tertiary: #0284c7;
+      --focus: #be123c;
+      --bg-mesh-1: rgba(251, 113, 133, 0.3);
+      --bg-mesh-2: rgba(167, 139, 250, 0.18);
+      --shadow-accent: 0 10px 28px rgba(190, 18, 60, 0.2);
+      --shadow-accent-deep: 0 14px 34px rgba(190, 18, 60, 0.3);
+    }
+    body[data-theme="ch7"] {
+      --background: #f5f7ff;
+      --primary: #4338ca;
+      --primary-container: #e0e5ff;
+      --secondary: #c2207f;
+      --tertiary: #0d9488;
+      --focus: #4338ca;
+      --bg-mesh-1: rgba(129, 140, 248, 0.3);
+      --bg-mesh-2: rgba(244, 114, 182, 0.2);
+      --shadow-accent: 0 10px 28px rgba(67, 56, 202, 0.2);
+      --shadow-accent-deep: 0 14px 34px rgba(67, 56, 202, 0.3);
+    }
+    body[data-theme="ch8"] {
+      --background: #f3fbf5;
+      --primary: #15803d;
+      --primary-container: #d3f7df;
+      --secondary: #0369a1;
+      --tertiary: #d97706;
+      --focus: #15803d;
+      --bg-mesh-1: rgba(74, 222, 128, 0.28);
+      --bg-mesh-2: rgba(56, 189, 248, 0.18);
+      --shadow-accent: 0 10px 28px rgba(21, 128, 61, 0.2);
+      --shadow-accent-deep: 0 14px 34px rgba(21, 128, 61, 0.3);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image:
+        radial-gradient(circle at 12% 14%, var(--bg-mesh-1) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, var(--bg-mesh-2) 0%, transparent 44%),
+        radial-gradient(circle at 50% 88%, var(--bg-mesh-3) 0%, transparent 48%);
+      background-attachment: fixed;
+      transition: background-color var(--dur-long) var(--ease-out);
+      letter-spacing: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Glassmorphism + Sticker Card */
+    .glass-card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-accent), var(--shadow-glass);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .glass-pill {
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-glass);
+    }
+
+    /* Header / Top Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow-accent);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .brand-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .brand-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-glass);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pill.stars-pill {
+      background: var(--warning-container);
+      border-color: var(--star-gold);
+      color: var(--on-surface);
+    }
+    .stat-pill.player-pill {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 800;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-accent);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-accent-deep);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-secondary);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline-variant);
+      box-shadow: var(--shadow-glass);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .btn-icon {
+      padding: var(--space-xs) var(--space-md);
+      min-width: 44px;
+    }
+
+    /* Welcome Screen */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .display-hero {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .display-hero em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .pill-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-container);
+    }
+
+    .inline-msg {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--error);
+      min-height: 1.4em;
+      margin: var(--space-xs) 0;
+    }
+
+    .feature-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .overview-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .overview-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-weight: 700;
+    }
+
+    /* Chapter Map Grid */
+    .hub-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .chapter-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--glass-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      cursor: pointer;
+      text-align: right;
+      box-shadow: var(--shadow-glass);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .chapter-card:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-accent);
+      border-color: var(--primary);
+    }
+
+    .chapter-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .chapter-num-badge {
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      color: var(--on-primary);
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+    .chapter-icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--rounded-full);
+      display: grid;
+      place-items: center;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      margin: var(--space-xs) 0 4px;
+      color: var(--on-surface);
+    }
+    .chapter-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    .chapter-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+
+    /* Game Arena */
+    .arena-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .arena-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .chances-box {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 6px 14px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .chance-heart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .chance-heart.lost {
+      background: var(--surface-container-high);
+      color: var(--outline);
+      transform: scale(0.8);
+      opacity: 0.5;
+    }
+
+    .q-dots-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .q-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .q-dot.current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      transform: scale(1.15);
+    }
+    .q-dot.solved {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .q-dot.failed {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .question-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .question-stage.no-visual {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .q-type-tag {
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .q-num-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.42rem);
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg);
+    }
+
+    .visual-box {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      box-shadow: var(--shadow-glass);
+    }
+    .visual-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      text-align: right;
+      cursor: pointer;
+      box-shadow: var(--shadow-glass);
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-accent);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .option-btn .opt-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: 0 8px 22px rgba(21, 128, 61, 0.25);
+    }
+    .option-btn.is-correct .opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      opacity: 0.72;
+    }
+    .option-btn.is-wrong .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .feedback-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 60px;
+      border: 1.5px solid transparent;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .feedback-banner.hidden {
+      display: none;
+    }
+    .feedback-banner.success {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .feedback-banner.warning {
+      background: var(--warning-container);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+    .feedback-banner.error {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Chapter Complete Screen */
+    .summary-card {
+      text-align: center;
+      padding: var(--space-2xl) var(--space-lg);
+    }
+    .summary-score-big {
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      font-weight: 900;
+      color: var(--primary);
+      margin: var(--space-sm) 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Flying Stars & Confetti Layer */
+    #fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+    .flying-star {
+      position: fixed;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 10000;
+      color: var(--star-gold);
+      filter: drop-shadow(0 4px 10px rgba(234, 179, 8, 0.55));
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease-out;
+    }
+
+    @keyframes shakePop {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .shake-anim {
+      animation: shakePop 0.38s var(--ease-out);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--glass-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      box-shadow: var(--shadow-glass);
+    }
+    .footer-brand-tag {
+      padding: 4px 14px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 780px) {
+      .welcome-grid,
+      .question-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-bar {
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="ch1">
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <div class="page-grid">
+    <!-- Top HUD -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true">
+          <i data-lucide="sparkles" width="26" height="26"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">ماجراجویی <em>ریاضی دوم</em></h1>
+          <p class="brand-sub">تمامی ۸ فصل کتاب درسی • ۱۶۰ چالش تعاملی و تصویری</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div id="hud-player-pill" class="stat-pill player-pill is-hidden">
+          <i data-lucide="user-round" width="18" height="18" aria-hidden="true"></i>
+          <span id="hud-player-name">دانش‌آموز</span>
+        </div>
+        <div id="hud-stars-pill" class="stat-pill stars-pill">
+          <i data-lucide="star" width="18" height="18" aria-hidden="true"></i>
+          <span id="hud-stars-count">۰</span>
+          <span>ستاره</span>
+        </div>
+        <button type="button" id="btn-sound-toggle" class="btn btn-ghost btn-icon" onclick="toggleSound()" aria-label="تغییر وضعیت صدا">
+          <i id="sound-icon" data-lucide="volume-2" width="20" height="20" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="btn-home-nav" class="btn btn-ghost is-hidden" onclick="goHomeHub()">
+          <i data-lucide="layout-grid" width="18" height="18" aria-hidden="true"></i>
+          <span>فصل‌ها</span>
+        </button>
+        <a class="btn btn-ghost" href="./index.html" aria-label="رفتن به بازی ماجراجویی عددهای سه‌رقمی">
+          <i data-lucide="gamepad-2" width="18" height="18" aria-hidden="true"></i>
+          <span>بازی عددهای سه‌رقمی</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- VIEW 1: Welcome / Name Registration -->
+    <section id="view-welcome" class="welcome-grid">
+      <div class="glass-card">
+        <h2 class="display-hero">سلام قهرمان <em>ریاضی!</em> آمادهٔ سفر در ۸ فصل کتاب هستی؟</h2>
+        <p style="margin: 0 0 var(--space-lg); color: var(--on-surface-variant); font-weight: 500;">
+          در این بازی آموزشی با ساعت‌ها، چرتکه، جدول ارزش مکانی، شکل‌های هندسی، اندازه‌گیری، کسر و نمودارها مسابقه می‌دهی و ستاره جمع می‌کنی!
+        </p>
+
+        <form id="welcome-form" onsubmit="startAdventure(event)">
+          <div class="field-group">
+            <label for="student-name-input" class="field-label">نام و نام خانوادگی دانش‌آموز:</label>
+            <input
+              type="text"
+              id="student-name-input"
+              class="pill-input"
+              placeholder="مثلاً: سارا محمدی"
+              autocomplete="name"
+              maxlength="40"
+            >
+            <div id="name-error-msg" class="inline-msg" role="alert"></div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center;">
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="rocket" width="20" height="20" aria-hidden="true"></i>
+              <span>شروع ماجراجویی ریاضی</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="feature-chips">
+          <span class="chip"><i data-lucide="layers" width="16" height="16" aria-hidden="true"></i> ۸ فصل با تم رنگی مجزا</span>
+          <span class="chip"><i data-lucide="help-circle" width="16" height="16" aria-hidden="true"></i> ۱۶۰ سوال استاندارد</span>
+          <span class="chip"><i data-lucide="heart" width="16" height="16" aria-hidden="true"></i> ۲ شانس برای هر سوال</span>
+          <span class="chip"><i data-lucide="award" width="16" height="16" aria-hidden="true"></i> پرواز ستاره و کاغذباران</span>
+        </div>
+      </div>
+
+      <aside class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h3 style="margin: 0 0 var(--space-md); font-weight: 900;">نقشهٔ ۸ فصل کتاب ریاضی دوم</h3>
+          <ul class="overview-list" id="welcome-chapter-preview"></ul>
+        </div>
+        <p style="margin: var(--space-md) 0 0; font-size: 0.85rem; color: var(--on-surface-variant); font-weight: 700;">
+          پیشرفت و ستاره‌های تو به‌صورت خودکار ذخیره می‌شوند تا هر وقت برگشتی از ادامه بازی کنی.
+        </p>
+      </aside>
+    </section>
+
+    <!-- VIEW 2: Chapter Hub -->
+    <section id="view-hub" class="is-hidden">
+      <div class="glass-card" style="margin-bottom: var(--space-lg);">
+        <div class="hub-header">
+          <div>
+            <h2 class="brand-title" id="hub-greeting">سلام! یک فصل را انتخاب کن</h2>
+            <p class="brand-sub" id="hub-overall-summary">مجموع پیشرفت: ۰ از ۱۶۰ سوال حل شده</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <button type="button" class="btn btn-ghost" onclick="changeStudentName()">
+              <i data-lucide="pencil" width="16" height="16" aria-hidden="true"></i>
+              <span>تغییر نام</span>
+            </button>
+            <button type="button" id="btn-reset-all" class="btn btn-ghost" onclick="resetAllProgress(this)">
+              <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+              <span>شروع دوباره کل بازی</span>
+            </button>
+          </div>
+        </div>
+        <div class="progress-track" style="margin-top: var(--space-md);">
+          <div id="overall-progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="chapters-grid" class="chapters-grid"></div>
+    </section>
+
+    <!-- VIEW 3: Quiz Arena -->
+    <section id="view-arena" class="arena-layout is-hidden">
+      <div class="glass-card">
+        <div class="arena-topbar">
+          <div>
+            <span id="arena-chapter-badge" class="chapter-num-badge" style="background: var(--primary);">فصل ۱</span>
+            <h2 id="arena-chapter-title" class="brand-title" style="margin-top: 6px;">عدد و رقم</h2>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+            <div class="chances-box" aria-live="polite">
+              <span>شانس پاسخ:</span>
+              <span id="chance-1" class="chance-heart" aria-label="شانس اول"><i data-lucide="heart" width="15" height="15" aria-hidden="true"></i></span>
+              <span id="chance-2" class="chance-heart" aria-label="شانس دوم"><i data-lucide="heart" width="15" height="15" aria-hidden="true"></i></span>
+            </div>
+            <button type="button" class="btn btn-ghost" onclick="goHomeHub()">
+              <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+              <span>بازگشت به فصل‌ها</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track" style="margin: var(--space-md) 0;">
+          <div id="chapter-progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div id="q-dots-strip" class="q-dots-strip" aria-label="شمارنده سوالات فصل"></div>
+      </div>
+
+      <div id="question-card" class="glass-card">
+        <div id="question-stage" class="question-stage">
+          <div>
+            <div class="q-meta-row">
+              <span id="q-type-tag" class="q-type-tag">الگویابی</span>
+              <span id="q-num-label" class="q-num-label">سوال ۱ از ۲۰</span>
+            </div>
+            <h3 id="question-prompt" class="question-prompt">متن سوال</h3>
+
+            <div id="options-grid" class="options-grid"></div>
+
+            <div id="feedback-banner" class="feedback-banner hidden" role="status" aria-live="polite">
+              <span id="feedback-text"></span>
+              <button type="button" id="btn-next-q" class="btn btn-primary is-hidden" onclick="nextQuestion()">
+                <span>سوال بعدی</span>
+                <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="visual-box" class="visual-box" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Chapter Summary -->
+    <section id="view-summary" class="glass-card summary-card is-hidden">
+      <div class="brand-badge" style="width: 74px; height: 74px; margin: 0 auto var(--space-md);">
+        <i data-lucide="trophy" width="38" height="38" aria-hidden="true"></i>
+      </div>
+      <h2 id="summary-title" class="display-hero">آفرین قهرمان! فصل با موفقیت تمام شد</h2>
+      <div id="summary-score" class="summary-score-big">۲۰ از ۲۰</div>
+      <p id="summary-sub" style="max-width: 55ch; margin: 0 auto var(--space-lg); color: var(--on-surface-variant); font-weight: 600;"></p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md);">
+        <button type="button" class="btn btn-primary" onclick="goHomeHub()">
+          <i data-lucide="layout-grid" width="18" height="18" aria-hidden="true"></i>
+          <span>انتخاب فصل بعدی</span>
+        </button>
+        <button type="button" class="btn btn-ghost" onclick="replayCurrentChapter()">
+          <i data-lucide="refresh-cw" width="18" height="18" aria-hidden="true"></i>
+          <span>مرور دوباره همین فصل</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>کلاس دوم خانم حیدری دبستان چاوشی • آموزش تعاملی ریاضی پایه دوم دبستان</div>
+      <div class="footer-brand-tag">hyranai</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // 1. PERSIAN DIGITS & AUDIO SYNTHESIS
+    // =========================================================
+    const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    function toFa(val) {
+      return String(val).replace(/\d/g, d => FA_DIGITS[Number(d)]);
+    }
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } else if (type === 'wrong') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(190, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'celebrate') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.09);
+            g.gain.setValueAtTime(0.12, now + idx * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.35);
+            o.start(now + idx * 0.09);
+            o.stop(now + idx * 0.09 + 0.35);
+          });
+        }
+      } catch (e) {
+        // Ignore audio errors in restricted frames
+      }
+    }
+
+    // =========================================================
+    // 2. CHAPTER METADATA (8 CHAPTERS)
+    // =========================================================
+    const CHAPTERS = [
+      {
+        id: 1,
+        theme: 'ch1',
+        title: `فصل ۱: عدد و رقم`,
+        desc: `الگویابی شمارش چندتا چندتا، ارزش مکانی، ساعت و ساخت عدد دورقمی`,
+        icon: `hash`,
+        colorVar: `var(--ch1-color)`
+      },
+      {
+        id: 2,
+        theme: 'ch2',
+        title: `فصل ۲: جمع و تفریق دو رقمی`,
+        desc: `جمع و تفریق فرایندی، تقریب، جدول ارزش مکانی، سکه و ساعت`,
+        icon: `plus-circle`,
+        colorVar: `var(--ch2-color)`
+      },
+      {
+        id: 3,
+        theme: 'ch3',
+        title: `فصل ۳: اشکال هندسی`,
+        desc: `ضلع و گوشه، خط تقارن، محیط شکل‌ها و الگوهای هندسی`,
+        icon: `shapes`,
+        colorVar: `var(--ch3-color)`
+      },
+      {
+        id: 4,
+        theme: 'ch4',
+        title: `فصل ۴: عددهای سه رقمی`,
+        desc: `صدگان، دهگان، یکان، چرتکه سه‌رقمی، اسکناس و مقایسه اعداد`,
+        icon: `layers`,
+        colorVar: `var(--ch4-color)`
+      },
+      {
+        id: 5,
+        theme: 'ch5',
+        title: `فصل ۵: اندازه‌گیری`,
+        desc: `سانتی‌متر و متر، خط‌کش، کیلوگرم و گرم، ساعت و دقیقه`,
+        icon: `ruler`,
+        colorVar: `var(--ch5-color)`
+      },
+      {
+        id: 6,
+        theme: 'ch6',
+        title: `فصل ۶: جمع و تفریق سه رقمی`,
+        desc: `جمع و تفریق با انتقال، جدول ارزش مکانی سه‌رقمی و تقریب`,
+        icon: `calculator`,
+        colorVar: `var(--ch6-color)`
+      },
+      {
+        id: 7,
+        theme: 'ch7',
+        title: `فصل ۷: کسر و احتمال`,
+        desc: `کسرهای نیم، ثلث، ربع، شکل‌های کسری و پیش‌بینی احتمال`,
+        icon: `pie-chart`,
+        colorVar: `var(--ch7-color)`
+      },
+      {
+        id: 8,
+        theme: 'ch8',
+        title: `فصل ۸: آمار و نمودار`,
+        desc: `نمودار ستونی، نمودار تصویری، جدول چوب‌خط و تحلیل داده‌ها`,
+        icon: `bar-chart-3`,
+        colorVar: `var(--ch8-color)`
+      }
+    ];
+
+    // =========================================================
+    // 3. SVG VISUAL GENERATORS (CLOCK, ABACUS, SHAPE, FRACTION, RULER, CHART, PLACE VALUE)
+    // =========================================================
+    function svgClock(hour, minute, showDigital = false) {
+      const mAngle = (minute * 6 - 90) * Math.PI / 180;
+      const hAngle = (((hour % 12) + minute / 60) * 30 - 90) * Math.PI / 180;
+      const hx = 100 + 42 * Math.cos(hAngle);
+      const hy = 100 + 42 * Math.sin(hAngle);
+      const mx = 100 + 62 * Math.cos(mAngle);
+      const my = 100 + 62 * Math.sin(mAngle);
+
+      let ticks = '';
+      for (let i = 0; i < 60; i++) {
+        const a = (i * 6 - 90) * Math.PI / 180;
+        const r1 = i % 5 === 0 ? 74 : 79;
+        const r2 = 84;
+        ticks += `<line x1="${100 + r1 * Math.cos(a)}" y1="${100 + r1 * Math.sin(a)}" x2="${100 + r2 * Math.cos(a)}" y2="${100 + r2 * Math.sin(a)}" stroke="var(--on-surface)" stroke-width="${i % 5 === 0 ? 2.5 : 1}" stroke-linecap="round"/>`;
+      }
+      let nums = '';
+      for (let n = 1; n <= 12; n++) {
+        const a = (n * 30 - 90) * Math.PI / 180;
+        nums += `<text x="${100 + 62 * Math.cos(a)}" y="${100 + 62 * Math.sin(a) + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-surface)">${toFa(n)}</text>`;
+      }
+      const dig = showDigital
+        ? `<rect x="55" y="188" width="90" height="28" rx="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/><text x="100" y="207" text-anchor="middle" font-size="15" font-weight="900" fill="var(--on-surface)">${toFa(String(hour).padStart(2, '0'))}:${toFa(String(minute).padStart(2, '0'))}</text>`
+        : '';
+      return `<svg viewBox="0 0 200 ${showDigital ? 224 : 200}" width="190" height="${showDigital ? 212 : 190}">
+        <circle cx="100" cy="100" r="88" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="5"/>
+        ${ticks}${nums}
+        <line x1="100" y1="100" x2="${hx}" y2="${hy}" stroke="var(--on-surface)" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="100" y1="100" x2="${mx}" y2="${my}" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="5" fill="var(--secondary)"/>
+        ${dig}
+      </svg>`;
+    }
+
+    function svgAbacus(h, t, o, threeDigit = false) {
+      const cols = threeDigit
+        ? [
+            { label: `صدگان`, val: h, x: 55, color: `var(--tertiary)` },
+            { label: `دهگان`, val: t, x: 130, color: `var(--secondary)` },
+            { label: `یکان`, val: o, x: 205, color: `var(--primary)` }
+          ]
+        : [
+            { label: `دهگان`, val: t, x: 85, color: `var(--secondary)` },
+            { label: `یکان`, val: o, x: 175, color: `var(--primary)` }
+          ];
+      let rods = '';
+      cols.forEach(c => {
+        rods += `<line x1="${c.x}" y1="24" x2="${c.x}" y2="155" stroke="var(--outline)" stroke-width="5" stroke-linecap="round"/>`;
+        for (let i = 0; i < c.val; i++) {
+          const cy = 144 - i * 13;
+          rods += `<rect x="${c.x - 16}" y="${cy - 5}" width="32" height="10" rx="5" fill="${c.color}" stroke="var(--on-surface)" stroke-width="1"/>`;
+        }
+        rods += `<text x="${c.x}" y="182" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">${c.label}</text>`;
+      });
+      return `<svg viewBox="0 0 260 195" width="240" height="180">
+        <rect x="20" y="154" width="220" height="12" rx="6" fill="var(--on-surface)"/>
+        ${rods}
+      </svg>`;
+    }
+
+    function svgPlaceBlocks(h, t, o) {
+      let shapes = '';
+      let xCur = 14;
+      for (let i = 0; i < h; i++) {
+        shapes += `<rect x="${xCur}" y="30" width="44" height="44" rx="6" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+                   <line x1="${xCur + 15}" y1="30" x2="${xCur + 15}" y2="74" stroke="var(--surface-container-low)" stroke-width="1"/>
+                   <line x1="${xCur + 30}" y1="30" x2="${xCur + 30}" y2="74" stroke="var(--surface-container-low)" stroke-width="1"/>
+                   <line x1="${xCur}" y1="45" x2="${xCur + 44}" y2="45" stroke="var(--surface-container-low)" stroke-width="1"/>
+                   <line x1="${xCur}" y1="60" x2="${xCur + 44}" y2="60" stroke="var(--surface-container-low)" stroke-width="1"/>`;
+        xCur += 50;
+      }
+      xCur += h > 0 ? 8 : 0;
+      for (let i = 0; i < t; i++) {
+        shapes += `<rect x="${xCur}" y="22" width="11" height="54" rx="4" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.2"/>`;
+        xCur += 15;
+      }
+      xCur += t > 0 ? 10 : 0;
+      for (let i = 0; i < o; i++) {
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        shapes += `<rect x="${xCur + col * 14}" y="${62 - row * 14}" width="11" height="11" rx="3" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="1.2"/>`;
+      }
+      return `<svg viewBox="0 0 280 100" width="265" height="95">${shapes}</svg>`;
+    }
+
+    function svgShape(kind, symmetry = false, labelSides = null) {
+      let body = '';
+      if (kind === 'triangle') {
+        body = `<polygon points="110,24 36,156 184,156" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="4" stroke-linejoin="round"/>`;
+        if (symmetry) body += `<line x1="110" y1="16" x2="110" y2="168" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="6 5"/>`;
+      } else if (kind === 'square') {
+        body = `<rect x="52" y="34" width="116" height="116" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="4"/>`;
+        if (symmetry) {
+          body += `<line x1="110" y1="22" x2="110" y2="162" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+                   <line x1="40" y1="92" x2="180" y2="92" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+                   <line x1="44" y1="26" x2="176" y2="158" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4"/>
+                   <line x1="176" y1="26" x2="44" y2="158" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4"/>`;
+        }
+      } else if (kind === 'rect') {
+        body = `<rect x="34" y="48" width="152" height="88" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="4"/>`;
+        if (symmetry) {
+          body += `<line x1="110" y1="36" x2="110" y2="148" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+                   <line x1="22" y1="92" x2="198" y2="92" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+        }
+      } else if (kind === 'pentagon') {
+        body = `<polygon points="110,22 178,72 152,154 68,154 42,72" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="4" stroke-linejoin="round"/>`;
+      } else if (kind === 'hexagon') {
+        body = `<polygon points="110,22 172,56 172,126 110,160 48,126 48,56" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="4" stroke-linejoin="round"/>`;
+      } else if (kind === 'circle') {
+        body = `<circle cx="110" cy="92" r="64" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="4"/>`;
+      }
+      let labels = '';
+      if (labelSides && kind === 'rect') {
+        labels = `<text x="110" y="38" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">${toFa(labelSides[0])}</text>
+                  <text x="110" y="156" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">${toFa(labelSides[0])}</text>
+                  <text x="200" y="96" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">${toFa(labelSides[1])}</text>
+                  <text x="20" y="96" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">${toFa(labelSides[1])}</text>`;
+      } else if (labelSides && kind === 'square') {
+        labels = `<text x="110" y="25" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">${toFa(labelSides[0])}</text>
+                  <text x="184" y="96" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">${toFa(labelSides[0])}</text>`;
+      } else if (labelSides && kind === 'triangle') {
+        labels = `<text x="60" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">${toFa(labelSides[0])}</text>
+                  <text x="160" y="84" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">${toFa(labelSides[1])}</text>
+                  <text x="110" y="175" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">${toFa(labelSides[2])}</text>`;
+      }
+      return `<svg viewBox="0 0 220 185" width="210" height="175">${body}${labels}</svg>`;
+    }
+
+    function svgFraction(total, shaded, shape = 'circle') {
+      if (shape === 'bar') {
+        let cells = '';
+        const w = 220 / total;
+        for (let i = 0; i < total; i++) {
+          cells += `<rect x="${20 + i * w}" y="55" width="${w}" height="52" fill="${i < shaded ? 'var(--primary)' : 'var(--surface-container)'}" stroke="var(--on-surface)" stroke-width="2.5"/>`;
+        }
+        return `<svg viewBox="0 0 260 160" width="240" height="145">${cells}</svg>`;
+      }
+      if (total === 1) {
+        return `<svg viewBox="0 0 180 180" width="165" height="165"><circle cx="90" cy="90" r="70" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/></svg>`;
+      }
+      let slices = '';
+      for (let i = 0; i < total; i++) {
+        const a1 = (i * 2 * Math.PI / total) - Math.PI / 2;
+        const a2 = ((i + 1) * 2 * Math.PI / total) - Math.PI / 2;
+        const x1 = 90 + 70 * Math.cos(a1), y1 = 90 + 70 * Math.sin(a1);
+        const x2 = 90 + 70 * Math.cos(a2), y2 = 90 + 70 * Math.sin(a2);
+        const large = (2 * Math.PI / total) > Math.PI ? 1 : 0;
+        const d = `M 90 90 L ${x1} ${y1} A 70 70 0 ${large} 1 ${x2} ${y2} Z`;
+        slices += `<path d="${d}" fill="${i < shaded ? 'var(--primary)' : 'var(--surface-container)'}" stroke="var(--on-surface)" stroke-width="2.5"/>`;
+      }
+      return `<svg viewBox="0 0 180 180" width="165" height="165">${slices}</svg>`;
+    }
+
+    function svgRuler(startCm, endCm) {
+      let marks = '';
+      for (let cm = 0; cm <= 10; cm++) {
+        const x = 20 + cm * 24;
+        marks += `<line x1="${x}" y1="88" x2="${x}" y2="108" stroke="var(--on-surface)" stroke-width="2"/>`;
+        marks += `<text x="${x}" y="126" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">${toFa(cm)}</text>`;
+        if (cm < 10) {
+          marks += `<line x1="${x + 12}" y1="88" x2="${x + 12}" y2="99" stroke="var(--on-surface-variant)" stroke-width="1.2"/>`;
+        }
+      }
+      const x1 = 20 + startCm * 24;
+      const x2 = 20 + endCm * 24;
+      return `<svg viewBox="0 0 280 145" width="270" height="140">
+        <rect x="${x1}" y="38" width="${x2 - x1}" height="24" rx="10" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+        <polygon points="${x2},38 ${x2 + 16},50 ${x2},62" fill="var(--warning)" stroke="var(--on-surface)" stroke-width="1.5"/>
+        <rect x="10" y="88" width="260" height="46" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+        ${marks}
+      </svg>`;
+    }
+
+    function svgBarChart(items) {
+      const maxV = Math.max(...items.map(i => i.v), 1);
+      let bars = '';
+      const barW = 36;
+      const gap = 22;
+      const startX = 36;
+      const colors = ['var(--data-1)', 'var(--data-2)', 'var(--data-3)', 'var(--data-4)'];
+      items.forEach((it, idx) => {
+        const h = (it.v / maxV) * 98;
+        const x = startX + idx * (barW + gap);
+        const y = 135 - h;
+        bars += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="10" fill="${colors[idx % colors.length]}"/>
+                 <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="13" font-weight="900" fill="var(--on-surface)">${toFa(it.v)}</text>
+                 <text x="${x + barW / 2}" y="156" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-surface)">${it.label}</text>`;
+      });
+      return `<svg viewBox="0 0 270 172" width="260" height="165">
+        <line x1="20" y1="135" x2="255" y2="135" stroke="var(--outline)" stroke-width="2"/>
+        ${bars}
+      </svg>`;
+    }
+
+    function svgTally(label, count) {
+      let groups = '';
+      const full = Math.floor(count / 5);
+      const rem = count % 5;
+      let gx = 24;
+      for (let g = 0; g < full; g++) {
+        for (let i = 0; i < 4; i++) {
+          groups += `<line x1="${gx + i * 10}" y1="44" x2="${gx + i * 10}" y2="88" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>`;
+        }
+        groups += `<line x1="${gx - 5}" y1="82" x2="${gx + 36}" y2="50" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"/>`;
+        gx += 56;
+      }
+      for (let i = 0; i < rem; i++) {
+        groups += `<line x1="${gx + i * 10}" y1="44" x2="${gx + i * 10}" y2="88" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>`;
+      }
+      return `<svg viewBox="0 0 260 125" width="245" height="118">
+        <rect x="10" y="14" width="240" height="96" rx="16" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="2"/>
+        <text x="130" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">چوب‌خط: ${label}</text>
+        ${groups}
+      </svg>`;
+    }
+
+    function svgNumberAxis(nums, highlightIdx = -1) {
+      let marks = '';
+      const step = 220 / (nums.length - 1 || 1);
+      nums.forEach((n, idx) => {
+        const x = 25 + idx * step;
+        marks += `<line x1="${x}" y1="54" x2="${x}" y2="70" stroke="var(--on-surface)" stroke-width="2.5"/>`;
+        const txt = idx === highlightIdx ? '؟' : toFa(n);
+        marks += `<text x="${x}" y="94" text-anchor="middle" font-size="14" font-weight="900" fill="${idx === highlightIdx ? 'var(--primary)' : 'var(--on-surface)'}">${txt}</text>`;
+      });
+      return `<svg viewBox="0 0 270 115" width="260" height="110">
+        <line x1="15" y1="62" x2="255" y2="62" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+        ${marks}
+      </svg>`;
+    }
+
+    // =========================================================
+    // 4. COMPLETE 160-QUESTION BANK (8 CHAPTERS x 20 QUESTIONS)
+    // =========================================================
+    const QUESTION_BANK = {
+      1: [ // فصل ۱: عدد و رقم (۲۰ سوال)
+        { type: `الگویابی`, q: `در الگوی شمارش ۲ تا ۲ تا، عدد بعدی چیست؟\n۴۳ ، ۴۵ ، ۴۷ ، ...`, opts: [`۴۹`, `۴۸`, `۵۰`, `۵۱`], ans: 0, exp: `هر بار ۲ تا اضافه می‌شود: ۴۷ + ۲ = ۴۹`, vis: () => svgNumberAxis([43, 45, 47, 49], 3) },
+        { type: `الگویابی`, q: `الگوی شمارش ۵ تا ۵ تا را کامل کن:\n۳۵ ، ۴۰ ، ۴۵ ، ...`, opts: [`۵۵`, `۵۰`, `۴۸`, `۶۰`], ans: 1, exp: `در شمارش ۵ تا ۵ تا بعد از ۴۵ عدد ۵۰ می‌آید.`, vis: () => svgNumberAxis([35, 40, 45, 50], 3) },
+        { type: `الگویابی`, q: `الگوی شمارش ۳ تا ۳ تا را پیدا کن:\n۶۷ ، ۷۰ ، ۷۳ ، ...`, opts: [`۷۵`, `۷۷`, `۷۶`, `۷۴`], ans: 2, exp: `۷۳ + ۳ = ۷۶`, vis: () => svgNumberAxis([67, 70, 73, 76], 3) },
+        { type: `ساخت عدد`, q: `با کارت‌های ۵ و ۶ چند عدد دو رقمی بدون تکرار می‌توان ساخت؟`, opts: [`۱ عدد`, `۲ عدد`, `۳ عدد`, `۴ عدد`], ans: 1, exp: `فقط دو عدد ۵۶ و ۶۵ ساخته می‌شود.` },
+        { type: `ساخت عدد`, q: `بزرگ‌ترین عدد دو رقمی که با رقم‌های ۳، ۵ و ۶ (بدون تکرار) می‌توان ساخت کدام است؟`, opts: [`۵۶`, `۶۳`, `۶۵`, `۳۶`], ans: 2, exp: `بزرگ‌ترین رقم (۶) در دهگان و بعدی (۵) در یکان قرار می‌گیرد: ۶۵.` },
+        { type: `ساخت عدد`, q: `با رقم‌های ۶، ۰ و ۱ چند عدد دو رقمی بدون تکرار می‌توان نوشت؟`, opts: [`۶ عدد`, `۴ عدد`, `۳ عدد`, `۲ عدد`], ans: 1, exp: `صفر نمی‌تواند دهگان باشد؛ پس فقط ۶۰، ۶۱، ۱۰ و ۱۶ ساخته می‌شوند (۴ عدد).` },
+        { type: `چرتکه`, q: `چرتکهٔ روبه‌رو چه عددی را نشان می‌دهد؟`, opts: [`۳۵`, `۵۳`, `۴۳`, `۳۴`], ans: 1, exp: `۵ مهره در دهگان و ۳ مهره در یکان برابر ۵۳ است.`, vis: () => svgAbacus(0, 5, 3, false) },
+        { type: `چرتکه`, q: `روی چرتکه ۴ مهره در ستون دهگان و ۷ مهره در ستون یکان قرار دارد. این عدد چیست؟`, opts: [`۷۴`, `۴۷`, `۴۰`, `۷۰`], ans: 1, exp: `۴ دهگان و ۷ یکان می‌شود ۴۷.`, vis: () => svgAbacus(0, 4, 7, false) },
+        { type: `ارزش مکانی`, q: `۲ دستهٔ ده تایی مداد با ۴ دستهٔ ده تایی دیگر و ۷ تا یکی روی هم چند مداد می‌شود؟`, opts: [`۶۷`, `۷۶`, `۲۴`, `۴۷`], ans: 0, exp: `۲ + ۴ = ۶ دسته ده تایی به اضافه ۷ یکی برابر ۶۷.`, vis: () => svgPlaceBlocks(0, 6, 7) },
+        { type: `جمع و تفریق`, q: `حاصل جمع «۷ + ۸» کدام است؟`, opts: [`۱۴`, `۱۵`, `۱۶`, `۱۳`], ans: 1, exp: `۷ + ۸ = ۱۵.` },
+        { type: `جمع و تفریق`, q: `حاصل تفریق «۱۵ - ۷» روی محور چند است؟`, opts: [`۹`, `۷`, `۸`, `۶`], ans: 2, exp: `اگر از ۱۵ به اندازه ۷ واحد به عقب برگردیم به ۸ می‌رسیم.` },
+        { type: `ساعت`, q: `ساعت روبه‌رو چه زمانی را نشان می‌دهد؟`, opts: [`ساعت ۳`, `ساعت ۶`, `ساعت ۹`, `ساعت ۱۲`], ans: 0, exp: `عقربه کوچک روی ۳ و عقربه بزرگ روی ۱۲ است؛ یعنی ساعت ۳.`, vis: () => svgClock(3, 0) },
+        { type: `ساعت`, q: `ساعت ۹ و ۵ دقیقه یعنی عقربه بزرگ (دقیقه‌شمار) روی کدام عدد است؟`, opts: [`روی ۵`, `روی ۱`, `روی ۹`, `روی ۱۲`], ans: 1, exp: `بین هر دو عدد ۵ دقیقه است؛ پس ۵ دقیقه روی عدد ۱ می‌افتد.`, vis: () => svgClock(9, 5) },
+        { type: `ساعت`, q: `عقربه بزرگ روی عدد ۶ باشد، چند دقیقه از ساعت گذشته است؟`, opts: [`۶ دقیقه`, `۱۵ دقیقه`, `۳۰ دقیقه`, `۴۵ دقیقه`], ans: 2, exp: `۶ × ۵ = ۳۰ دقیقه (نیم ساعت).`, vis: () => svgClock(4, 30) },
+        { type: `مقایسه`, q: `کوچک‌ترین عدد دو رقمی کدام است؟`, opts: [`۹۹`, `۱۰`, `۱۱`, `۱`], ans: 1, exp: `کوچک‌ترین عدد دو رقمی ۱۰ است.` },
+        { type: `ارزش مکانی`, q: `عدد «هشتاد و چهار» به رقم چگونه نوشته می‌شود؟`, opts: [`۴۸`, `۸۴`, `۸۰۴`, `۴۰۸`], ans: 1, exp: `۸ دهگان و ۴ یکان می‌شود ۸۴.` },
+        { type: `الگویابی`, q: `شمارش رو به عقب ۴ تا ۴ تا:\n۲۴ ، ۲۰ ، ۱۶ ، ...`, opts: [`۱۲`, `۱۴`, `۱۰`, `۱۳`], ans: 0, exp: `۱۶ - ۴ = ۱۲.`, vis: () => svgNumberAxis([24, 20, 16, 12], 3) },
+        { type: `مسئله کلامی`, q: `سارا ۳ بسته ۱۰ تایی و ۵ عدد شکلات دارد. او چند شکلات دارد؟`, opts: [`۵۳`, `۳۵`, `۸`, `۳۰`], ans: 1, exp: `۳ دسته ده تایی و ۵ یکی برابر ۳۵ شکلات.` },
+        { type: `مسئله کلامی`, q: `مریم ۷ سال دارد و خواهرش ۵ سال از او بزرگ‌تر است. خواهرش چند سال دارد؟`, opts: [`۱۱ سال`, `۱۲ سال`, `۱۳ سال`, `۱۰ سال`], ans: 1, exp: `۷ + ۵ = ۱۲ سال.` },
+        { type: `ارزش مکانی`, q: `در عدد ۷۲ رقم دهگان کدام است؟`, opts: [`۲`, `۷`, `۹`, `۵`], ans: 1, exp: `رقم سمت چپ در عدد دو رقمی دهگان است؛ پس ۷ دهگان است.` }
+      ],
+      2: [ // فصل ۲: جمع و تفریق دو رقمی (۲۰ سوال)
+        { type: `مسئله کلامی`, q: `خیاطی ۲۷ پیراهن پسرانه و ۳۶ پیراهن دخترانه دوخته است. او چند پیراهن دخترانه بیشتر از پسرانه دوخته؟`, opts: [`۸ پیراهن`, `۹ پیراهن`, `۱۱ پیراهن`, `۷ پیراهن`], ans: 1, exp: `۳۶ - ۲۷ = ۹ پیراهن بیشتر.` },
+        { type: `سکه و پول`, q: `۱۰۰ سکهٔ ۱ ریالی برابر با چند سکهٔ ۱۰ ریالی است؟`, opts: [`۱ سکه`, `۱۰ سکه`, `۱۰۰ سکه`, `۵۰ سکه`], ans: 1, exp: `۱۰ تا ۱۰ ریالی می‌شود ۱۰۰ ریال.` },
+        { type: `سکه و پول`, q: `مرتضی ۵۴ ریال داشت و ۲۷ ریال دیگر هم گرفت. او جمعاً چند ریال دارد؟`, opts: [`۷۱ ریال`, `۸۱ ریال`, `۷۹ ریال`, `۸۳ ریال`], ans: 1, exp: `۵۴ + ۲۷ = ۸۱ ریال.` },
+        { type: `جمع فرایندی`, q: `حاصل جمع «۳۵ + ۲۴» کدام است؟`, opts: [`۵۹`, `۶۹`, `۵۸`, `۴۹`], ans: 0, exp: `۳۵ + ۲۰ = ۵۵ و ۵۵ + ۴ = ۵۹.` },
+        { type: `جمع فرایندی`, q: `حاصل جمع «۴۸ + ۲۵» کدام است؟`, opts: [`۶۳`, `۷۳`, `۷۲`, `۶۸`], ans: 1, exp: `۴۸ + ۲۰ = ۶۸ و ۶۸ + ۵ = ۷۳.` },
+        { type: `تفریق فرایندی`, q: `حاصل تفریق «۶۵ - ۲۳» چند می‌شود؟`, opts: [`۴۲`, `۳۲`, `۴۳`, `۵۲`], ans: 0, exp: `۶۵ - ۲۰ = ۴۵ و ۴۵ - ۳ = ۴۲.` },
+        { type: `تفریق فرایندی`, q: `حاصل تفریق «۷۲ - ۳۸» کدام است؟`, opts: [`۴۴`, `۳۴`, `۳۶`, `۴۶`], ans: 1, exp: `۷۲ - ۳۰ = ۴۲ و ۴۲ - ۸ = ۳۴.` },
+        { type: `تقریب`, q: `تقریب عدد ۳۸ با روش گرد کردن به دهگان نزدیک‌تر کدام است؟`, opts: [`۳۰`, `۴۰`, `۵۰`, `۳۵`], ans: 1, exp: `۳۸ به ۴۰ نزدیک‌تر است تا ۳۰.` },
+        { type: `تقریب`, q: `تقریب عدد ۶۲ به نزدیک‌ترین دهگان چیست؟`, opts: [`۷۰`, `۶۰`, `۵۰`, `۶۵`], ans: 1, exp: `یکان ۲ است، پس به ۶۰ نزدیک‌تر است.` },
+        { type: `تقریب`, q: `برای تخمین «۴۹ + ۲۱» هر عدد را به دهگان گرد می‌کنیم. حاصل تقریبی چند می‌شود؟`, opts: [`۶۰`, `۷۰`, `۸۰`, `۵۰`], ans: 1, exp: `۴۹ نزدیک به ۵۰ و ۲۱ نزدیک به ۲۰ است؛ ۵۰ + ۲۰ = ۷۰.` },
+        { type: `ساعت`, q: `ساعت دیجیتالِ «نیم ساعت بعد از ۲ و نیم» کدام است؟`, opts: [`۰۲:۳۰`, `۰۳:۰۰`, `۰۳:۳۰`, `۰۲:۰۰`], ans: 1, exp: `۲:۳۰ بعلاوه ۳۰ دقیقه می‌شود ۳:۰۰.`, vis: () => svgClock(2, 30, true) },
+        { type: `ساعت`, q: `ساعت ۵ و ۴۵ دقیقه را چگونه به صورت «مانده به» می‌خوانیم؟`, opts: [`یک ربع به ۵`, `یک ربع به ۶`, `۵ و نیم`, `یک ربع از ۶ گذشته`], ans: 1, exp: `۱۵ دقیقه مانده تا ساعت ۶ شود؛ یعنی یک ربع به ۶.`, vis: () => svgClock(5, 45) },
+        { type: `ساعت`, q: `ساعت روبه‌رو چند و چند دقیقه است؟`, opts: [`۸ و ۲۰ دقیقه`, `۴ و ۴۰ دقیقه`, `۸ و ۴ دقیقه`, `۷ و ۲۰ دقیقه`], ans: 0, exp: `عقربه کوچک بعد از ۸ و بزرگ روی ۴ (۲۰ دقیقه) است.`, vis: () => svgClock(8, 20) },
+        { type: `ارزش مکانی`, q: `۱۰۰ سکهٔ ۱ ریالی چند سکهٔ ۱۰۰ ریالی است؟`, opts: [`۱۰ سکه`, `۱ سکه`, `۱۰۰ سکه`, `۵ سکه`], ans: 1, exp: `۱۰۰ تا ۱ ریالی دقیقاً برابر ۱ سکهٔ ۱۰۰ ریالی است.` },
+        { type: `جمع سه‌عددی`, q: `حاصل «۱۲ + ۱۸ + ۲۵» کدام است؟`, opts: [`۴۵`, `۵۵`, `۶۵`, `۵۰`], ans: 1, exp: `۱۲ + ۱۸ = ۳۰ و ۳۰ + ۲۵ = ۵۵.` },
+        { type: `الگویابی`, q: `الگوی ساعت‌ها: ۳:۰۰ ، ۳:۳۰ ، ۴:۰۰ ، ... ساعت بعدی چیست؟`, opts: [`۴:۱۵`, `۴:۳۰`, `۵:۰۰`, `۴:۴۵`], ans: 1, exp: `هر بار نیم ساعت (۳۰ دقیقه) جلو می‌رود: ۴:۳۰.` },
+        { type: `مسئله کلامی`, q: `در اتوبوس ۴۲ مسافر بود. در ایستگاه ۱۷ نفر پیاده شدند. چند نفر باقی ماندند؟`, opts: [`۳۵ نفر`, `۲۵ نفر`, `۲۹ نفر`, `۲۴ نفر`], ans: 1, exp: `۴۲ - ۱۷ = ۲۵ نفر.` },
+        { type: `جدول ارزش مکانی`, q: `در جمع ۵۶ + ۲۸، در ستون یکان ۶ + ۸ = ۱۴ می‌شود. چند تا دهگان به ستون دهگان می‌بریم؟`, opts: [`۴ دهگان`, `۱ دهگان`, `۲ دهگان`, `صفر`], ans: 1, exp: `از ۱۴، ۱ دهگان ساخته می‌شود و ۴ یکان باقی می‌ماند.` },
+        { type: `مسئله کلامی`, q: `علی ۴۵ برگ کاغذ دارد و رضا ۲۸ برگ. آن‌ها روی هم چند برگ دارند؟`, opts: [`۶۳`, `۷۳`, `۸۳`, `۷۵`], ans: 1, exp: `۴۵ + ۲۸ = ۷۳ برگ.` },
+        { type: `سکه و پول`, q: `با ۳ سکه ۱۰ ریالی و ۶ سکه ۱ ریالی چه مبلغی داریم؟`, opts: [`۶۳ ریال`, `۳۶ ریال`, `۹ ریال`, `۳۰ ریال`], ans: 1, exp: `۳۰ + ۶ = ۳۶ ریال.` }
+      ],
+      3: [ // فصل ۳: اشکال هندسی (۲۰ سوال)
+        { type: `ضلع و گوشه`, q: `مثلث چند ضلع و چند گوشه دارد؟`, opts: [`۴ ضلع و ۴ گوشه`, `۳ ضلع و ۳ گوشه`, `۳ ضلع و ۴ گوشه`, `۵ ضلع و ۵ گوشه`], ans: 1, exp: `مثلث ۳ ضلع و ۳ گوشه دارد.`, vis: () => svgShape('triangle') },
+        { type: `ضلع و گوشه`, q: `مربع چند ضلع و چند گوشه دارد؟`, opts: [`۳ ضلع و ۳ گوشه`, `۴ ضلع و ۴ گوشه`, `۵ ضلع و ۴ گوشه`, `۴ ضلع و ۳ گوشه`], ans: 1, exp: `مربع ۴ ضلع مساوی و ۴ گوشه دارد.`, vis: () => svgShape('square') },
+        { type: `خط تقارن`, q: `مربع چند خط تقارن دارد؟`, opts: [`۲ خط تقارن`, `۴ خط تقارن`, `۱ خط تقارن`, `۳ خط تقارن`], ans: 1, exp: `مربع ۴ خط تقارن دارد (افقی، عمودی و دو قطر).`, vis: () => svgShape('square', true) },
+        { type: `خط تقارن`, q: `مستطیل چند خط تقارن دارد؟`, opts: [`۴ خط تقارن`, `۲ خط تقارن`, `۱ خط تقارن`, `۳ خط تقارن`], ans: 1, exp: `مستطیل فقط ۲ خط تقارن دارد (افقی و عمودی).`, vis: () => svgShape('rect', true) },
+        { type: `خط تقارن`, q: `کدام شکل بی‌نهایت خط تقارن دارد؟`, opts: [`مربع`, `مثلث`, `دایره`, `مستطیل`], ans: 2, exp: `از هر قطری که دایره را تا کنیم دو نیمه روی هم می‌افتند.`, vis: () => svgShape('circle') },
+        { type: `تشخیص شکل`, q: `شکل روبه‌رو چند ضلع دارد و نامش چیست؟`, opts: [`۴ ضلعی (مربع)`, `۵ ضلعی`, `۶ ضلعی`, `۳ ضلعی`], ans: 1, exp: `این شکل ۵ ضلع و ۵ گوشه دارد؛ پس پنج‌ضلعی است.`, vis: () => svgShape('pentagon') },
+        { type: `تشخیص شکل`, q: `این شکل چند گوشه دارد؟`, opts: [`۵ گوشه`, `۶ گوشه`, `۴ گوشه`, `۸ گوشه`], ans: 1, exp: `شش‌ضلعی دارای ۶ ضلع و ۶ گوشه است.`, vis: () => svgShape('hexagon') },
+        { type: `محیط شکل`, q: `محیط مربعی که طول هر ضلع آن ۵ سانتی‌متر است چند سانتی‌متر است؟`, opts: [`۱۰ سانتی‌متر`, `۲۰ سانتی‌متر`, `۱۵ سانتی‌متر`, `۲۵ سانتی‌متر`], ans: 1, exp: `محیط مربع = ۵ + ۵ + ۵ + ۵ = ۲۰ سانتی‌متر.`, vis: () => svgShape('square', false, [5]) },
+        { type: `محیط شکل`, q: `محیط مستطیل روبه‌رو با طول ۶ و عرض ۳ چند است؟`, opts: [`۹`, `۱۸`, `۱۲`, `۱۵`], ans: 1, exp: `۶ + ۳ + ۶ + ۳ = ۱۸.`, vis: () => svgShape('rect', false, [6, 3]) },
+        { type: `محیط شکل`, q: `محیط مثلثی با ضلع‌های ۴، ۵ و ۶ چند است؟`, opts: [`۱۱`, `۱۵`, `۱۳`, `۲۰`], ans: 1, exp: `۴ + ۵ + ۶ = ۱۵.`, vis: () => svgShape('triangle', false, [4, 5, 6]) },
+        { type: `ویژگی شکل‌ها`, q: `تفاوت مربع و مستطیل در چیست؟`, opts: [`مربع ۴ گوشه دارد ولی مستطیل ۳ گوشه`, `در مربع همه ۴ ضلع مساوی‌اند ولی در مستطیل ضلع‌های روبه‌رو مساوی‌اند`, `مستطیل خط تقارن ندارد`, `مربع ضلع ندارد`], ans: 1, exp: `در مربع هر ۴ ضلع هم‌اندازه‌اند.` },
+        { type: `مقایسه`, q: `چند ضلع و چند گوشه روی هم در یک دایره وجود دارد؟`, opts: [`۴`, `۱`, `۰ (ضلع و گوشه ندارد)`, `۲`], ans: 2, exp: `دایره شکل منحنی است و ضلع مستقیم یا گوشه ندارد.`, vis: () => svgShape('circle') },
+        { type: `الگوی هندسی`, q: `در الگوی «مثلث، مربع، دایره، مثلث، مربع، ...» شکل بعدی چیست؟`, opts: [`مثلث`, `مربع`, `دایره`, `مستطیل`], ans: 2, exp: `دوره الگو مثلث، مربع، دایره است؛ پس بعدی دایره است.` },
+        { type: `تقارن`, q: `اگر خط تقارن را روی شکل بگذاریم دو طرف آن چگونه می‌شوند؟`, opts: [`کاملاً متفاوت`, `مساوی و روی هم منطبق`, `کوچک و بزرگ`, `زاویه‌دار`], ans: 1, exp: `خط تقارن شکل را به دو نیمه کاملاً مساوی تقسیم می‌کند.` },
+        { type: `محیط شکل`, q: `یک پنج‌ضلعی هر ضلعش ۲ سانتی‌متر است. محیط آن چند سانتی‌متر است؟`, opts: [`۸`, `۱۰`, `۱۲`, `۱۴`], ans: 1, exp: `۲ + ۲ + ۲ + ۲ + ۲ = ۱۰ سانتی‌متر.`, vis: () => svgShape('pentagon') },
+        { type: `تشخیص شکل`, q: `صفحه کتاب ریاضی شما شبیه کدام شکل هندسی است؟`, opts: [`دایره`, `مثلث`, `مستطیل`, `پنج‌ضلعی`], ans: 2, exp: `صفحه کتاب دارای ۴ ضلع است که ضلع‌های روبه‌رو با هم برابرند (مستطیل).` },
+        { type: `تقارن`, q: `کدام حرف انگلیسی زیر خط تقارن عمودی دارد؟`, opts: [`F`, `A`, `L`, `R`], ans: 1, exp: `حرف A اگر از وسط عمودی تا شود دو نیمه مساوی دارد.` },
+        { type: `مسئله کلامی`, q: `محیط یک مربع ۲۴ سانتی‌متر است. هر ضلع آن چند سانتی‌متر است؟`, opts: [`۴`, `۶`, `۸`, `۱۲`], ans: 1, exp: `۶ + ۶ + ۶ + ۶ = ۲۴؛ پس هر ضلع ۶ سانتی‌متر است.` },
+        { type: `الگویابی`, q: `برای رنگ کردن دایره از رنگ قرمز و نارنجی و برای مربع‌ها از سبز، زرد و آبی استفاده کنیم. چند حالت دوتایی داریم؟`, opts: [`۵ حالت`, `۶ حالت`, `۴ حالت`, `۳ حالت`], ans: 1, exp: `۲ رنگ دایره × ۳ رنگ مربع = ۶ حالت.` },
+        { type: `ضلع و گوشه`, q: `مجموع تعداد ضلع‌های یک مثلث و یک مربع چند تاست؟`, opts: [`۶`, `۷`, `۸`, `۵`], ans: 1, exp: `۳ + ۴ = ۷ ضلع.` }
+      ],
+      4: [ // فصل ۴: عددهای سه رقمی (۲۰ سوال)
+        { type: `چرتکه`, q: `چرتکهٔ سه رقمی روبه‌رو کدام عدد را نشان می‌دهد؟`, opts: [`۳۴۲`, `۲۴۳`, `۴۲۳`, `۳۲۴`], ans: 0, exp: `۳ صدگان، ۴ دهگان و ۲ یکان می‌شود ۳۴۲.`, vis: () => svgAbacus(3, 4, 2, true) },
+        { type: `چرتکه`, q: `عدد ۵۰۴ روی چرتکه در ستون دهگان چند مهره دارد؟`, opts: [`۵ مهره`, `۴ مهره`, `۰ مهره`, `۹ مهره`], ans: 2, exp: `در عدد ۵۰۴ رقم دهگان صفر است؛ پس هیچ مهره‌ای ندارد.`, vis: () => svgAbacus(5, 0, 4, true) },
+        { type: `جدول ارزش مکانی`, q: `شکل مکعب‌های پایه ده چه عددی را نشان می‌دهد؟`, opts: [`۲۳۴`, `۲۴۳`, `۱۳۴`, `۳۲۴`], ans: 0, exp: `۲ صفحه صدتایی، ۳ میله ده تایی و ۴ یکی برابر ۲۳۴.`, vis: () => svgPlaceBlocks(2, 3, 4) },
+        { type: `خواندن و نوشتن`, q: `عدد «چهارصد و هفتاد و هشت» به رقم کدام است؟`, opts: [`۴۸۷`, `۴۷۸`, `۷۴۸`, `۸۷۴`], ans: 1, exp: `۴ صدگان، ۷ دهگان، ۸ یکان = ۴۷۸.` },
+        { type: `خواندن و نوشتن`, q: `عدد ۶۰۹ به حروف چگونه خوانده می‌شود؟`, opts: [`ششصد و نود`, `ششصد و نه`, `نهصد و شش`, `شصت و نه`], ans: 1, exp: `۶۰۰ بعلاوه ۹ می‌شود ششصد و نه.` },
+        { type: `ارزش مکانی`, q: `در عدد ۸۵۳ ارزش مکانی رقم ۵ چیست؟`, opts: [`۵۰۰`, `۵۰`, `۵`, `۸۰`], ans: 1, exp: `رقم ۵ در جایگاه دهگان است، پس ارزش آن ۵۰ است.` },
+        { type: `ارزش مکانی`, q: `در عدد ۷۲۹ ارزش مکانی رقم ۷ کدام است؟`, opts: [`۷`, `۷۰`, `۷۰۰`, `۷۰۰۰`], ans: 2, exp: `۷ در صدگان است؛ یعنی ۷۰۰.` },
+        { type: `اسکناس`, q: `۳ اسکناس ۱۰۰ تومانی، ۵ اسکناس ۱۰ تومانی و ۲ سکه ۱ تومانی روی هم چقدر است؟`, opts: [`۳۲۵ تومان`, `۳۵۲ تومان`, `۵۳۲ تومان`, `۳۵۰ تومان`], ans: 1, exp: `۳۰۰ + ۵۰ + ۲ = ۳۵۲ تومان.` },
+        { type: `الگویابی`, q: `الگوی ۱۰۰ تا ۱۰۰ تا:\n۲۵۰ ، ۳۵۰ ، ۴۵۰ ، ...`, opts: [`۵۰۰`, `۵۵۰`, `۶۵۰`, `۴۶۰`], ans: 1, exp: `هر بار ۱۰۰ اضافه می‌شود: ۴۵۰ + ۱۰۰ = ۵۵۰.`, vis: () => svgNumberAxis([250, 350, 450, 550], 3) },
+        { type: `الگویابی`, q: `عدد بعدی در الگو چیست؟\n۹۰۰ ، ۸۰۰ ، ۷۰۰ ، ...`, opts: [`۶۵۰`, `۶۰۰`, `۵۰۰`, `۷۵۰`], ans: 1, exp: `هر مرحله ۱۰۰ تا کم می‌شود: ۷۰۰ - ۱۰۰ = ۶۰۰.`, vis: () => svgNumberAxis([900, 800, 700, 600], 3) },
+        { type: `مقایسه`, q: `بین دو عدد ۴۸۹ و ۴۹۸ کدام بزرگ‌تر است؟`, opts: [`۴۸۹`, `۴۹۸`, `مساوی‌اند`, `هیچ‌کدام`], ans: 1, exp: `صدگان هر دو ۴ است؛ دهگان ۹ بزرگ‌تر از ۸ است، پس ۴۹۸ بزرگ‌تر است.` },
+        { type: `ساخت عدد`, q: `بزرگ‌ترین عدد سه‌رقمی با رقم‌های ۲، ۷ و ۵ (بدون تکرار) چیست؟`, opts: [`۵۷۲`, `۷۲۵`, `۷۵۲`, `۲۷۵`], ans: 2, exp: `رقم‌ها را از بزرگ به کوچک کنار هم می‌گذاریم: ۷۵۲.` },
+        { type: `ساخت عدد`, q: `کوچک‌ترین عدد سه‌رقمی با رقم‌های ۰، ۳ و ۸ (بدون تکرار) کدام است؟`, opts: [`۰۳۸`, `۳۰۸`, `۳۸۰`, `۸۰۳`], ans: 1, exp: `صدگان نمی‌تواند ۰ باشد، پس ۳ در صدگان، ۰ در دهگان و ۸ در یکان: ۳۰۸.` },
+        { type: `ساخت عدد`, q: `بزرگ‌ترین عدد سه‌رقمی جهان ریاضی (با تکرار مجاز) چیست؟`, opts: [`۹۹۰`, `۹۹۹`, `۱۰۰`, `۹۸۷`], ans: 1, exp: `عدد ۹۹۹ بزرگ‌ترین عدد سه‌رقمی است.` },
+        { type: `ارزش مکانی`, q: `عدد بعد از ۵۹۹ چیست؟`, opts: [`۵۹۰`, `۶۰۰`, `۶۰۱`, `۵۰۰`], ans: 1, exp: `۵۹۹ + ۱ = ۶۰۰.` },
+        { type: `ارزش مکانی`, q: `عدد قبل از ۸۰۰ کدام است؟`, opts: [`۷۹۰`, `۷۹۹`, `۸۰۱`, `۷۰۹`], ans: 1, exp: `۸۰۰ - ۱ = ۷۹۹.` },
+        { type: `ارزش مکانی`, q: `۶ صدگان و ۴ یکان برابر چه عددی است؟`, opts: [`۶۴`, `۶۴۰`, `۶۰۴`, `۴۰۶`], ans: 2, exp: `وقتی دهگان نداریم جای آن ۰ می‌گذاریم: ۶۰۴.` },
+        { type: `مسئله کلامی`, q: `در یک کتابخانه ۴ دستهٔ صدتایی و ۶ بستهٔ ده‌تایی کتاب است. چند کتاب در کتابخانه است؟`, opts: [`۴۰۶`, `۴۶۰`, `۶۴۰`, `۴۶`], ans: 1, exp: `۴۰۰ + ۶۰ = ۴۶۰ کتاب.` },
+        { type: `اسکناس`, q: `برای خرید یک توپ ۸۰۰ تومانی چند اسکناس ۱۰۰ تومانی لازم است؟`, opts: [`۸۰ اسکناس`, `۸ اسکناس`, `۸۰۰ اسکناس`, `۱۰ اسکناس`], ans: 1, exp: `۸ تا ۱۰۰ تومانی می‌شود ۸۰۰ تومان.` },
+        { type: `مقایسه`, q: `کوچک‌ترین عدد سه‌رقمی کدام است؟`, opts: [`۱۰۱`, `۱۰۰`, `۹۹`, `۱۱۱`], ans: 1, exp: `۱۰۰ اولین و کوچک‌ترین عدد سه‌رقمی است.` }
+      ],
+      5: [ // فصل ۵: اندازه‌گیری (۲۰ سوال)
+        { type: `خط‌کش`, q: `طول مداد آبی روی خط‌کش چند سانتی‌متر است؟`, opts: [`۵ سانتی‌متر`, `۶ سانتی‌متر`, `۷ سانتی‌متر`, `۴ سانتی‌متر`], ans: 1, exp: `مداد از صفر تا ۶ کشیده شده؛ پس طولش ۶ سانتی‌متر است.`, vis: () => svgRuler(0, 6) },
+        { type: `خط‌کش`, q: `اگر مداد از عدد ۲ خط‌کش تا عدد ۷ باشد، طول واقعی آن چند سانتی‌متر است؟`, opts: [`۷ سانتی‌متر`, `۵ سانتی‌متر`, `۹ سانتی‌متر`, `۲ سانتی‌متر`], ans: 1, exp: `۷ - ۲ = ۵ سانتی‌متر.`, vis: () => svgRuler(2, 7) },
+        { type: `تبدیل واحد`, q: `۱ متر برابر چند سانتی‌متر است؟`, opts: [`۱۰ سانتی‌متر`, `۱۰۰ سانتی‌متر`, `۱۰۰۰ سانتی‌متر`, `۵۰ سانتی‌متر`], ans: 1, exp: `هر ۱ متر برابر با ۱۰۰ سانتی‌متر است.` },
+        { type: `تبدیل واحد`, q: `۳ متر و ۴۰ سانتی‌متر چند سانتی‌متر است؟`, opts: [`۳۴ سانتی‌متر`, `۳۴۰ سانتی‌متر`, `۴۳۰ سانتی‌متر`, `۳۰۴ سانتی‌متر`], ans: 1, exp: `۳۰۰ + ۴۰ = ۳۴۰ سانتی‌متر.` },
+        { type: `تبدیل واحد`, q: `۲۵۰ سانتی‌متر یعنی چند متر و چند سانتی‌متر؟`, opts: [`۲ متر و ۵ سانتی‌متر`, `۲ متر و ۵۰ سانتی‌متر`, `۲۵ متر`, `۵ متر و ۲۰ سانتی‌متر`], ans: 1, exp: `۲۰۰ سانتی‌متر می‌شود ۲ متر و ۵۰ سانتی‌متر باقی می‌ماند.` },
+        { type: `انتخاب واحد`, q: `برای اندازه‌گیری طول کلاس درس از کدام واحد استفاده می‌کنیم؟`, opts: [`سانتی‌متر`, `متر`, `کیلوگرم`, `دقیقه`], ans: 1, exp: `طول مکان‌های بزرگ را با متر اندازه می‌گیریم.` },
+        { type: `انتخاب واحد`, q: `جرم یک هندوانه را با چه واحدی اندازه می‌گیرند؟`, opts: [`سانتی‌متر`, `کیلوگرم`, `متر`, `ساعت`], ans: 1, exp: `جرم اجسام سنگین‌تر مانند هندوانه با کیلوگرم سنجیده می‌شود.` },
+        { type: `جرم و ترازو`, q: `۱ کیلوگرم چند گرم است؟`, opts: [`۱۰۰ گرم`, `۱۰۰۰ گرم`, `۱۰ گرم`, `۵۰۰ گرم`], ans: 1, exp: `هر ۱ کیلوگرم برابر ۱۰۰۰ گرم است.` },
+        { type: `جرم و ترازو`, q: `نیم کیلوگرم برابر چند گرم است؟`, opts: [`۱۰۰ گرم`, `۵۰۰ گرم`, `۲۵۰ گرم`, `۱۰۰۰ گرم`], ans: 1, exp: `نصف ۱۰۰۰ گرم برابر ۵۰۰ گرم است.` },
+        { type: `ساعت و زمان`, q: `۱ ساعت چند دقیقه است؟`, opts: [`۳۰ دقیقه`, `۶۰ دقیقه`, `۱۰۰ دقیقه`, `۱۵ دقیقه`], ans: 1, exp: `یک دور کامل عقربه دقیقه‌شمار ۶۰ دقیقه است.`, vis: () => svgClock(12, 0) },
+        { type: `ساعت و زمان`, q: `نیم ساعت چند دقیقه است؟`, opts: [`۱۵ دقیقه`, `۳۰ دقیقه`, `۴۵ دقیقه`, `۲۰ دقیقه`], ans: 1, exp: `نصف ۶۰ دقیقه برابر ۳۰ دقیقه است.`, vis: () => svgClock(6, 30) },
+        { type: `ساعت و زمان`, q: `یک ربع ساعت چند دقیقه است؟`, opts: [`۱۰ دقیقه`, `۱۵ دقیقه`, `۲۰ دقیقه`, `۳۰ دقیقه`], ans: 1, exp: `ربع یعنی یک‌چهارم ساعت که برابر ۱۵ دقیقه است.`, vis: () => svgClock(3, 15) },
+        { type: `مسئله زمان`, q: `فیلم ساعت ۴:۰۰ شروع شد و ۱ ساعت و ۳۰ دقیقه طول کشید. کی تمام می‌شود؟`, opts: [`۵:۰۰`, `۵:۳۰`, `۶:۰۰`, `۴:۳۰`], ans: 1, exp: `۴:۰۰ + ۱ ساعت و ۳۰ دقیقه = ۵:۳۰.` },
+        { type: `مسئله زمان`, q: `امیر ساعت ۷:۱۵ از خانه بیرون رفت و ساعت ۷:۴۵ به مدرسه رسید. راه او چقدر طول کشید؟`, opts: [`۱۵ دقیقه`, `۳۰ دقیقه`, `۴۵ دقیقه`, `۱ ساعت`], ans: 1, exp: `از ۱۵ تا ۴۵ دقیقه، ۳۰ دقیقه فاصله است.` },
+        { type: `محیط`, q: `محیط مستطیلی به طول ۱۰ سانتی‌متر و عرض ۵ سانتی‌متر چند سانتی‌متر است؟`, opts: [`۱۵`, `۳۰`, `۲۰`, `۲۵`], ans: 1, exp: `۱۰ + ۵ + ۱۰ + ۵ = ۳۰ سانتی‌متر.`, vis: () => svgShape('rect', false, [10, 5]) },
+        { type: `محیط`, q: `اگر طنابی به طول ۲ متر را به ۲ قسمت مساوی تقسیم کنیم، هر تکه چند سانتی‌متر است؟`, opts: [`۵۰ سانتی‌متر`, `۱۰۰ سانتی‌متر`, `۲۰۰ سانتی‌متر`, `۲۰ سانتی‌متر`], ans: 1, exp: `۲ متر = ۲۰۰ سانتی‌متر؛ نصف آن ۱۰۰ سانتی‌متر است.` },
+        { type: `تبدیل واحد`, q: `۲ کیلوگرم و ۲۰۰ گرم روی هم چند گرم است؟`, opts: [`۴۰۰ گرم`, `۲۲۰۰ گرم`, `۱۲۰۰ گرم`, `۲۰۲۰ گرم`], ans: 1, exp: `۲۰۰۰ + ۲۰۰ = ۲۲۰۰ گرم.` },
+        { type: `مقایسه`, q: `کدام یک سنگین‌تر است: ۲ کیلوگرم پنبه یا ۲۰۰۰ گرم آهن؟`, opts: [`۲ کیلوگرم پنبه`, `۲۰۰۰ گرم آهن`, `با هم برابرند`, `قابل مقایسه نیست`], ans: 2, exp: `۲ کیلوگرم برابر ۲۰۰۰ گرم است؛ پس جرم هر دو مساوی است.` },
+        { type: `خط‌کش`, q: `از ۱ سانتی‌متر تا ۹ سانتی‌متر روی خط‌کش چند سانتی‌متر فاصله است؟`, opts: [`۹`, `۸`, `۱۰`, `۷`], ans: 1, exp: `۹ - ۱ = ۸ سانتی‌متر.` },
+        { type: `مسئله کلامی`, q: `قد مینا ۱ متر و ۲۵ سانتی‌متر و قد برادرش ۱ متر و ۴۰ سانتی‌متر است. برادرش چند سانتی‌متر بلندتر است؟`, opts: [`۱۰ سانتی‌متر`, `۱۵ سانتی‌متر`, `۲۰ سانتی‌متر`, `۲۵ سانتی‌متر`], ans: 1, exp: `۱۴۰ - ۱۲۵ = ۱۵ سانتی‌متر.` }
+      ],
+      6: [ // فصل ۶: جمع و تفریق سه رقمی (۲۰ سوال)
+        { type: `جمع سه‌رقمی`, q: `حاصل جمع «۳۰۰ + ۴۰۰» چند است؟`, opts: [`۶۰۰`, `۷۰۰`, `۸۰۰`, `۷۰`], ans: 1, exp: `۳ صدگان + ۴ صدگان = ۷ صدگان (۷۰۰).` },
+        { type: `جمع بدون انتقال`, q: `حاصل «۲۳۴ + ۱۳۵» کدام است؟`, opts: [`۳۶۹`, `۳۷۹`, `۳۵۹`, `۴۶۹`], ans: 0, exp: `۲۰۰+۱۰۰=۳۰۰، ۳۰+۳۰=۶۰، ۴+۵=۹ پس ۳۶۹.` },
+        { type: `جمع با انتقال`, q: `حاصل «۲۴۷ + ۱۳۶» کدام است؟`, opts: [`۳۷۳`, `۳۸۳`, `۳۹۳`, `۴۸۳`], ans: 1, exp: `۷+۶=۱۳ (۳ یکان، ۱ انتقال به دهگان)؛ ۴+۳+۱=۸؛ ۲+۱=۳ => ۳۸۳.` },
+        { type: `جمع با انتقال`, q: `حاصل «۴۶۵ + ۲۷۰» چند می‌شود؟`, opts: [`۶۳۵`, `۷۳۵`, `۷۴۵`, `۶۴۵`], ans: 1, exp: `۵+۰=۵؛ ۶+۷=۱۳ (۳ دهگان و ۱ صدگان)؛ ۴+۲+۱=۷ => ۷۳۵.` },
+        { type: `جمع با انتقال`, q: `حاصل «۵۸۹ + ۳۴۵» کدام است؟`, opts: [`۸۲۴`, `۹۳۴`, `۹۲۴`, `۸۳۴`], ans: 1, exp: `۵۸۹ + ۳۴۵ = ۹۳۴.` },
+        { type: `تفریق سه‌رقمی`, q: `حاصل «۸۰۰ - ۳۰۰» کدام است؟`, opts: [`۴۰۰`, `۵۰۰`, `۶۰۰`, `۳۰۰`], ans: 1, exp: `۸ صدگان - ۳ صدگان = ۵ صدگان (۵۰۰).` },
+        { type: `تفریق بدون انتقال`, q: `حاصل «۶۷۸ - ۲۴۵» کدام است؟`, opts: [`۴۳۳`, `۴۲۳`, `۵۳۳`, `۴۴۳`], ans: 0, exp: `۶-۲=۴، ۷-۴=۳، ۸-۵=۳ => ۴۳۳.` },
+        { type: `تفریق با انتقال`, q: `حاصل «۵۴۲ - ۲۱۸» چیست؟`, opts: [`۳۳۴`, `۳۲۴`, `۳۲۶`, `۴۲۴`], ans: 1, exp: `از ۴ دهگان ۱ تا باز می‌کنیم: ۱۲-۸=۴، ۳-۱=۲، ۵-۲=۳ => ۳۲۴.` },
+        { type: `تفریق با انتقال`, q: `حاصل «۷۰۰ - ۲۵۰» کدام است؟`, opts: [`۵۵۰`, `۴۵۰`, `۴۰۰`, `۳۵۰`], ans: 1, exp: `۷۰۰ - ۲۵۰ = ۴۵۰.` },
+        { type: `تفریق با انتقال`, q: `حاصل «۶۰۳ - ۲۴۷» کدام است؟`, opts: [`۳۵۶`, `۳۶۶`, `۴۵۶`, `۳۴۶`], ans: 0, exp: `۶۰۳ - ۲۴۷ = ۳۵۶.` },
+        { type: `تقریب`, q: `تقریب عدد ۶۸۰ به نزدیک‌ترین صدگان چیست؟`, opts: [`۶۰۰`, `۷۰۰`, `۶۵۰`, `۸۰۰`], ans: 1, exp: `۶۸۰ به ۷۰۰ نزدیک‌تر است تا ۶۰۰.` },
+        { type: `تقریب`, q: `تقریب عدد ۴۲۰ به نزدیک‌ترین صدگان چیست؟`, opts: [`۵۰۰`, `۴۰۰`, `۴۵۰`, `۳۰۰`], ans: 1, exp: `۴۲۰ به ۴۰۰ نزدیک‌تر است.` },
+        { type: `تقریب`, q: `حدود حاصل «۳۹۵ + ۲۰۱» با تقریب صدگان چند می‌شود؟`, opts: [`۵۰۰`, `۶۰۰`, `۷۰۰`, `۴۰۰`], ans: 1, exp: `۳۹۵ نزدیک به ۴۰۰ و ۲۰۱ نزدیک به ۲۰۰ است؛ ۴۰۰ + ۲۰۰ = ۶۰۰.` },
+        { type: `جمع فرایندی`, q: `در جمع ۳۲۵ + ۱۶۰، ابتدا صدگان را اضافه می‌کنیم (۳۲۵ + ۱۰۰ = ۴۲۵) و سپس ...`, opts: [`+ ۶`, `+ ۶۰`, `+ ۱۶`, `+ ۵`], ans: 1, exp: `بعد از ۱۰۰ باید ۶۰ تا اضافه کنیم: ۴۲۵ + ۶۰ = ۴۸۵.` },
+        { type: `مسئله کلامی`, q: `فروشنده ۳۵۰ سیب داشت و ۱۴۵ سیب فروخت. چند سیب باقی ماند؟`, opts: [`۲۱۵`, `۲۰۵`, `۱۹۵`, `۲۵۵`], ans: 1, exp: `۳۵۰ - ۱۴۵ = ۲۰۵ سیب.` },
+        { type: `مسئله کلامی`, q: `قیمت کیف ۴۶۰ تومان و قیمت دفتر ۱۲۵ تومان است. قیمت هر دو روی هم چقدر است؟`, opts: [`۵۷۵`, `۵۸۵`, `۵۹۵`, `۴۸۵`], ans: 1, exp: `۴۶۰ + ۱۲۵ = ۵۸۵ تومان.` },
+        { type: `مسئله کلامی`, q: `زهرا ۶۵۰ تومان پول داشت. او یک کتاب به قیمت ۳۸۰ تومان خرید. چقدر پول برایش ماند؟`, opts: [`۳۷۰`, `۲۷۰`, `۲۳۰`, `۳۳۰`], ans: 1, exp: `۶۵۰ - ۳۸۰ = ۲۷۰ تومان.` },
+        { type: `جاخالی عددی`, q: `در عبارت «۴۵۰ + ... = ۷۰۰» جای خالی چه عددی است؟`, opts: [`۳۵۰`, `۲۵۰`, `۱۵۰`, `۲۰۰`], ans: 1, exp: `۷۰۰ - ۴۵۰ = ۲۵۰.` },
+        { type: `جاخالی عددی`, q: `در عبارت «... - ۱۲۰ = ۴۸۰» چه عددی قرار می‌گیرد؟`, opts: [`۳۶۰`, `۶۰۰`, `۵۰۰`, `۵۸۰`], ans: 1, exp: `۴۸۰ + ۱۲۰ = ۶۰۰.` },
+        { type: `ارزش مکانی`, q: `اگر به عدد ۵۹۰ ده تا اضافه کنیم، عدد جدید چیست؟`, opts: [`۶۰۰`, `۵۹۱`, `۶۱۰`, `۵۸۰`], ans: 0, exp: `۵۹۰ + ۱۰ = ۶۰۰.` }
+      ],
+      7: [ // فصل ۷: کسر و احتمال (۲۰ سوال)
+        { type: `نمایش کسر`, q: `شکل دایره به ۲ قسمت مساوی تقسیم شده و ۱ قسمت رنگ شده است. کسر آن چیست؟`, opts: [`نیم (۱ از ۲)`, `ربع (۱ از ۴)`, `ثلث (۱ از ۳)`, `کل شکل`], ans: 0, exp: `۱ قسمت از ۲ قسمت مساوی یعنی نیم (نصف).`, vis: () => svgFraction(2, 1, 'circle') },
+        { type: `نمایش کسر`, q: `چه کسری از شکل روبه‌رو رنگ شده است؟`, opts: [`۱ از ۲`, `۱ از ۴ (یک ربع)`, `۱ از ۳`, `۳ از ۴`], ans: 1, exp: `۱ قسمت از ۴ قسمت مساوی رنگ شده که یک ربع است.`, vis: () => svgFraction(4, 1, 'circle') },
+        { type: `نمایش کسر`, q: `نوار روبه‌رو به ۳ قسمت مساوی تقسیم شده و ۱ قسمت رنگی است. نام این کسر چیست؟`, opts: [`یک‌دوم`, `یک‌سوم (ثلث)`, `یک‌چهارم`, `دو‌سوم`], ans: 1, exp: `۱ قسمت از ۳ قسمت مساوی می‌شود یک‌سوم.`, vis: () => svgFraction(3, 1, 'bar') },
+        { type: `نمایش کسر`, q: `در شکل روبه‌رو چند قسمت از ۴ قسمت رنگ شده است؟`, opts: [`۲ از ۴`, `۳ از ۴`, `۱ از ۴`, `۴ از ۴`], ans: 1, exp: `۳ تکه از ۴ تکه رنگ شده‌اند.`, vis: () => svgFraction(4, 3, 'circle') },
+        { type: `نمایش کسر`, q: `نوار روبه‌رو ۵ بخش دارد. چه کسری از آن رنگ شده است؟`, opts: [`۲ از ۵`, `۳ از ۵`, `۴ از ۵`, `۱ از ۵`], ans: 0, exp: `۲ بخش از ۵ بخش رنگ خورده است.`, vis: () => svgFraction(5, 2, 'bar') },
+        { type: `واحد کامل`, q: `اگر هر ۴ قسمت یک کیک چهارقسمتی را بخوریم، چه مقدار خورده‌ایم؟`, opts: [`نصف کیک`, `یک واحد کامل (تمام کیک)`, `یک ربع`, `هیچی`], ans: 1, exp: `۴ از ۴ برابر یک کل کامل است.`, vis: () => svgFraction(1, 1, 'circle') },
+        { type: `مقایسه کسر`, q: `کدام یک بزرگ‌تر است: نصف یک پیتزا یا یک‌چهارم همان پیتزا؟`, opts: [`نصف پیتزا`, `یک‌چهارم پیتزا`, `مساوی‌اند`, `هیچ‌کدام`], ans: 0, exp: `وقتی پیتزا را به ۲ تکه تقسیم کنیم تکه‌ها بزرگ‌تر از ۴ تکه هستند.` },
+        { type: `مسئله کسری`, q: `۱۲ سیب داریم. نصف (یک‌دوم) آن‌ها چند سیب می‌شود؟`, opts: [`۴ سیب`, `۶ سیب`, `۳ سیب`, `۸ سیب`], ans: 1, exp: `نصف ۱۲ برابر ۶ است.` },
+        { type: `مسئله کسری`, q: `۲۰ مداد رنگی داریم. یک‌چهارم (ربع) آن‌ها چند مداد است؟`, opts: [`۱۰ مداد`, `۵ مداد`, `۴ مداد`, `۶ مداد`], ans: 1, exp: `۲۰ را به ۴ دسته مساوی تقسیم کنیم در هر دسته ۵ مداد است.` },
+        { type: `مسئله کسری`, q: `۹ شکلات داریم. یک‌سوم آن‌ها چند شکلات می‌شود؟`, opts: [`۲ شکلات`, `۳ شکلات`, `۴ شکلات`, `۶ شکلات`], ans: 1, exp: `۹ تقسیم بر ۳ برابر ۳ شکلات است.` },
+        { type: `ساعت و کسر`, q: `وقتی عقربه بزرگ ساعت ۳۰ دقیقه حرکت می‌کند، چه کسری از ساعت گذشته است؟`, opts: [`یک‌چهارم`, `یک‌دوم (نیم)`, `یک‌سوم`, `یک‌ششم`], ans: 1, exp: `۳۰ دقیقه نصف ۶۰ دقیقه است؛ پس نیم ساعت است.`, vis: () => svgClock(12, 30) },
+        { type: `ساعت و کسر`, q: `۱۵ دقیقه چه کسری از یک ساعت کامل است؟`, opts: [`یک‌دوم`, `یک‌چهارم (یک ربع)`, `یک‌سوم`, `دو‌سوم`], ans: 1, exp: `۴ تا ۱۵ دقیقه می‌شود ۶۰ دقیقه؛ پس ۱۵ دقیقه یک‌چهارم ساعت است.`, vis: () => svgClock(12, 15) },
+        { type: `احتمال`, q: `در کیسه‌ای فقط توپ‌های قرمز است. احتمال اینکه یک توپ آبی بیرون بیاوریم چیست؟`, opts: [`حتمی`, `غیرممکن (اتفاق نمی‌افتد)`, `ممکن است`, `خیلی زیاد`], ans: 1, exp: `چون اصلاً توپ آبی در کیسه نیست، بیرون آوردن آن غیرممکن است.` },
+        { type: `احتمال`, q: `در همان کیسه که فقط توپ قرمز دارد، بیرون آوردن توپ قرمز چگونه است؟`, opts: [`حتمی`, `غیرممکن`, `کم`, `شاید`], ans: 0, exp: `همه توپ‌ها قرمز هستند پس حتماً توپ قرمز بیرون می‌آید.` },
+        { type: `احتمال`, q: `سکه را پرتاب می‌کنیم. آمدن «شیر» یا «خط» چه وضعیتی دارد؟`, opts: [`غیرممکن`, `حتمی`, `ممکن (احتمال برابر دارد)`, `قطعاً شیر`], ans: 2, exp: `سکه دو رو دارد و ممکن است هر کدام بیاید.` },
+        { type: `احتمال`, q: `در یک جعبه ۸ مداد زرد و ۲ مداد سبز هست. با چشم بسته کدام رنگ بیشتر احتمال دارد بیرون بیاید؟`, opts: [`سبز`, `زرد`, `هر دو مساوی`, `آبی`], ans: 1, exp: `تعداد مدادهای زرد (۸) بیشتر است؛ پس احتمال زرد بیشتر است.` },
+        { type: `احتمال`, q: `فردا خورشید از شرق طلوع می‌کند. این اتفاق چگونه است؟`, opts: [`حتمی`, `غیرممکن`, `ممکن`, `تصادفی`], ans: 0, exp: `خورشید همیشه از شرق طلوع می‌کند، پس حتمی است.` },
+        { type: `احتمال`, q: `در تاس شش‌وجهی (اعداد ۱ تا ۶)، احتمال آمدن عدد ۷ چیست؟`, opts: [`حتمی`, `ممکن`, `غیرممکن`, `زیاد`], ans: 2, exp: `تاس فقط عددهای ۱ تا ۶ را دارد، پس عدد ۷ غیرممکن است.` },
+        { type: `نمایش کسر`, q: `شکل روبه‌رو کدام کسر را نشان می‌دهد؟`, opts: [`۳ از ۶`, `۴ از ۶`, `۵ از ۶`, `۲ از ۶`], ans: 1, exp: `۴ قسمت از ۶ قسمت رنگ شده است.`, vis: () => svgFraction(6, 4, 'circle') },
+        { type: `مسئله کسری`, q: `نصف یک کیک باقی مانده و نیمی دیگر خورده شده. اگر نیمه باقی‌مانده را هم به ۲ قسمت مساوی ببریم، هر تکه چه کسری از کل کیک است؟`, opts: [`یک‌دوم`, `یک‌چهارم (ربع)`, `یک‌سوم`, `یک‌ششم`], ans: 1, exp: `نصفِ نیم برابر یک‌چهارم کل کیک است.` }
+      ],
+      8: [ // فصل ۸: آمار و نمودار (۲۰ سوال)
+        { type: `نمودار ستونی`, q: `در نمودار میوه‌های محبوب کلاس، کدام میوه بیشترین طرفدار را دارد؟`, opts: [`سیب`, `موز`, `پرتقال`, `توت‌فرنگی`], ans: 1, exp: `ستون موز از همه بلندتر و برابر ۱۰ است.`, vis: () => svgBarChart([{label:'سیب',v:6},{label:'موز',v:10},{label:'پرتقال',v:4},{label:'توت',v:8}]) },
+        { type: `نمودار ستونی`, q: `در همان نمودار، چند نفر «پرتقال» را دوست دارند؟`, opts: [`۶ نفر`, `۴ نفر`, `۸ نفر`, `۱۰ نفر`], ans: 1, exp: `ارتفاع ستون پرتقال عدد ۴ را نشان می‌دهد.`, vis: () => svgBarChart([{label:'سیب',v:6},{label:'موز',v:10},{label:'پرتقال',v:4},{label:'توت',v:8}]) },
+        { type: `تحلیل نمودار`, q: `اختلاف تعداد طرفداران موز (۱۰) و پرتقال (۴) چند نفر است؟`, opts: [`۵ نفر`, `۶ نفر`, `۴ نفر`, `۱۴ نفر`], ans: 1, exp: `۱۰ - ۴ = ۶ نفر اختلاف دارند.`, vis: () => svgBarChart([{label:'سیب',v:6},{label:'موز',v:10},{label:'پرتقال',v:4},{label:'توت',v:8}]) },
+        { type: `تحلیل نمودار`, q: `مجموع تعداد کل دانش‌آموزانی که در نمودار نظر داده‌اند چند نفر است؟ (۶ + ۱۰ + ۴ + ۸)`, opts: [`۲۶ نفر`, `۲۸ نفر`, `۲۴ نفر`, `۳۰ نفر`], ans: 1, exp: `۶ + ۱۰ + ۴ + ۸ = ۲۸ نفر.`, vis: () => svgBarChart([{label:'سیب',v:6},{label:'موز',v:10},{label:'پرتقال',v:4},{label:'توت',v:8}]) },
+        { type: `جدول چوب‌خط`, q: `چوب‌خط روبه‌رو چه عددی را نشان می‌دهد؟`, opts: [`۵`, `۸`, `۷`, `۶`], ans: 1, exp: `یک دسته ۵ تایی به اضافه ۳ خط تکی می‌شود ۸.`, vis: () => svgTally('کتاب‌خوانی', 8) },
+        { type: `جدول چوب‌خط`, q: `این چوب‌خط چه تعدادی را نمایش می‌دهد؟`, opts: [`۱۰`, `۱۲`, `۱۱`, `۱۳`], ans: 1, exp: `دو دسته ۵ تایی (۱۰) + ۲ خط تکی = ۱۲.`, vis: () => svgTally('ورزش', 12) },
+        { type: `جدول چوب‌خط`, q: `یک دستهٔ کامل چوب‌خط (۴ خط عمودی و ۱ خط مایل) نشان‌دهندهٔ چه عددی است؟`, opts: [`۴`, `۵`, `۶`, `۱۰`], ans: 1, exp: `هر دسته کامل چوب‌خط برابر ۵ است.` },
+        { type: `جدول چوب‌خط`, q: `برای نمایش عدد ۱۳ چند دستهٔ ۵ تایی و چند خط تکی لازم است؟`, opts: [`۲ دسته و ۲ تکی`, `۲ دسته و ۳ تکی`, `۳ دسته و ۱ تکی`, `۱ دسته و ۸ تکی`], ans: 1, exp: `۵ + ۵ + ۳ = ۱۳.` },
+        { type: `نمودار ستونی`, q: `در نمودار رنگ‌های محبوب، کمترین محبوبیت مربوط به کدام رنگ است؟`, opts: [`آبی`, `قرمز`, `سبز`, `زرد`], ans: 2, exp: `ستون سبز با مقدار ۳ از همه کوتاه‌تر است.`, vis: () => svgBarChart([{label:'آبی',v:9},{label:'قرمز',v:7},{label:'سبز',v:3},{label:'زرد',v:6}]) },
+        { type: `تحلیل نمودار`, q: `در نمودار رنگ‌ها، آبی (۹) و قرمز (۷) روی هم چند نفرند؟`, opts: [`۱۵`, `۱۶`, `۱۴`, `۱۷`], ans: 1, exp: `۹ + ۷ = ۱۶ نفر.`, vis: () => svgBarChart([{label:'آبی',v:9},{label:'قرمز',v:7},{label:'سبز',v:3},{label:'زرد',v:6}]) },
+        { type: `نمودار تصویری`, q: `در یک نمودار تصویری هر شکلِ ⭐ نشانهٔ ۲ ستاره است. اگر ۴ شکل ⭐ بکشیم، چند ستاره داریم؟`, opts: [`۴ ستاره`, `۶ ستاره`, `۸ ستاره`, `۱۰ ستاره`], ans: 2, exp: `۴ × ۲ = ۸ ستاره.` },
+        { type: `نمودار تصویری`, q: `اگر هر شکلِ 🍎 نشانهٔ ۵ سیب باشد، برای نشان دادن ۱۵ سیب چند شکل می‌کشیم؟`, opts: [`۲ شکل`, `۳ شکل`, `۴ شکل`, `۵ شکل`], ans: 1, exp: `۵ + ۵ + ۵ = ۱۵، پس ۳ شکل سیب.` },
+        { type: `آمار و داده`, q: `در یک هفته ۴ روز آفتابی، ۲ روز ابری و ۱ روز بارانی بود. کدام آب‌وهوا بیشتر رخ داده است؟`, opts: [`ابری`, `آفتابی`, `بارانی`, `مساوی`], ans: 1, exp: `۴ روز آفتابی بیشترین تعداد روزهاست.` },
+        { type: `آمار و داده`, q: `دمای هوا در صبح ۱۲ درجه و در ظهر ۲۲ درجه است. هوا چند درجه گرم‌تر شده است؟`, opts: [`۸ درجه`, `۱۰ درجه`, `۱۲ درجه`, `۱۴ درجه`], ans: 1, exp: `۲۲ - ۱۲ = ۱۰ درجه.` },
+        { type: `تحلیل نمودار`, q: `در نمودار کتاب‌های خوانده شده، سارا (۱۱)، رضا (۸)، مریم (۱۱)، علی (۵). چه کسانی مساوی خوانده‌اند؟`, opts: [`سارا و رضا`, `سارا و مریم`, `رضا و علی`, `مریم و علی`], ans: 1, exp: `سارا و مریم هر دو ۱۱ کتاب خوانده‌اند.`, vis: () => svgBarChart([{label:'سارا',v:11},{label:'رضا',v:8},{label:'مریم',v:11},{label:'علی',v:5}]) },
+        { type: `تحلیل نمودار`, q: `در همان نمودار کتاب‌خوانی، علی چند کتاب کمتر از سارا خوانده؟ (۱۱ و ۵)`, opts: [`۵ کتاب`, `۶ کتاب`, `۷ کتاب`, `۴ کتاب`], ans: 1, exp: `۱۱ - ۵ = ۶ کتاب کمتر.`, vis: () => svgBarChart([{label:'سارا',v:11},{label:'رضا',v:8},{label:'مریم',v:11},{label:'علی',v:5}]) },
+        { type: `چوب‌خط`, q: `چوب‌خط ورزش فوتبال ۱۴ نفر است. یعنی چند دسته ۵ تایی و چند تکی؟`, opts: [`۲ دسته و ۴ تکی`, `۳ دسته و ۱ تکی`, `۲ دسته و ۵ تکی`, `۳ دسته`], ans: 0, exp: `۱۰ + ۴ = ۱۴.` },
+        { type: `جمع‌آوری داده`, q: `بهترین روش برای فهمیدن ورزش مورد علاقه دانش‌آموزان یک کلاس چیست؟`, opts: [`حدس زدن`, `پرس‌وجو و ثبت در جدول چوب‌خط و نمودار`, `نگاه کردن به آسمان`, `خواندن کتاب قصه`], ans: 1, exp: `جمع‌آوری اطلاعات واقعی با جدول و نمودار دقیق‌ترین روش است.` },
+        { type: `نمودار ستونی`, q: `در نمودار زیر تعداد گل‌های باغچه: رز (۷)، لاله (۹)، نرگس (۴)، مینا (۵). کدام گل دقیقاً ۵ شاخه است؟`, opts: [`رز`, `لاله`, `نرگس`, `مینا`], ans: 3, exp: `ستون مینا عدد ۵ را نشان می‌دهد.`, vis: () => svgBarChart([{label:'رز',v:7},{label:'لاله',v:9},{label:'نرگس',v:4},{label:'مینا',v:5}]) },
+        { type: `تحلیل نمودار`, q: `در نمودار گل‌ها، مجموع گل‌های رز (۷) و نرگس (۴) چند شاخه است؟`, opts: [`۱۰`, `۱۱`, `۱۲`, `۱۳`], ans: 1, exp: `۷ + ۴ = ۱۱ شاخه گل.`, vis: () => svgBarChart([{label:'رز',v:7},{label:'لاله',v:9},{label:'نرگس',v:4},{label:'مینا',v:5}]) }
+      ]
+    };
+
+    // =========================================================
+    // 5. APP STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================
+    let appState = {
+      studentName: '',
+      soundEnabled: true,
+      totalStars: 0,
+      chapters: {} // { '1': { currentIdx: 0, results: {} }, ... } where results[idx] = 'solved'|'failed'
+    };
+
+    let activeChapterId = 1;
+    let activeQuestionIdx = 0;
+    let chancesLeft = 2;
+    let autoAdvanceTimer = null;
+    let questionLocked = false;
+
+    function ensureChapterState(chId) {
+      const key = String(chId);
+      if (!appState.chapters[key]) {
+        appState.chapters[key] = { currentIdx: 0, results: {} };
+      }
+      return appState.chapters[key];
+    }
+
+    function recalcStars() {
+      let stars = 0;
+      Object.values(appState.chapters).forEach(ch => {
+        Object.values(ch.results || {}).forEach(status => {
+          if (status === 'solved') stars += 1;
+        });
+      });
+      appState.totalStars = stars;
+    }
+
+    async function saveAppState() {
+      recalcStars();
+      updateHud();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback
+      }
+    }
+
+    // =========================================================
+    // 6. EFFECTS: FLYING STARS & CONFETTI
+    // =========================================================
+    function spawnFlyingStars(originEl, count = 3) {
+      const fxLayer = document.getElementById('fx-layer');
+      const targetEl = document.getElementById('hud-stars-pill');
+      if (!fxLayer || !targetEl || !originEl) return;
+
+      const oRect = originEl.getBoundingClientRect();
+      const tRect = targetEl.getBoundingClientRect();
+      const startX = oRect.left + oRect.width / 2;
+      const startY = oRect.top + oRect.height / 2;
+      const endX = tRect.left + tRect.width / 2;
+      const endY = tRect.top + tRect.height / 2;
+
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'flying-star';
+        star.innerHTML = `<svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+        const jitterX = (i - 1) * 26;
+        const jitterY = (i % 2 === 0 ? -14 : 12);
+        star.style.left = `${startX + jitterX - 16}px`;
+        star.style.top = `${startY + jitterY - 16}px`;
+        star.style.opacity = '1';
+        star.style.transform = 'scale(0.6) rotate(0deg)';
+        fxLayer.appendChild(star);
+
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            const dx = endX - (startX + jitterX);
+            const dy = endY - (startY + jitterY);
+            star.style.transform = `translate(${dx}px, ${dy}px) scale(1.15) rotate(360deg)`;
+            star.style.opacity = '0.2';
+          }, i * 70);
+        });
+
+        setTimeout(() => {
+          if (star.parentNode) star.parentNode.removeChild(star);
+        }, 950 + i * 70);
+      }
+    }
+
+    let confettiAnimId = null;
+    function launchConfetti(pieceCount = 55) {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const rootStyles = getComputedStyle(document.body);
+      const palette = [
+        rootStyles.getPropertyValue('--primary').trim(),
+        rootStyles.getPropertyValue('--secondary').trim(),
+        rootStyles.getPropertyValue('--tertiary').trim(),
+        rootStyles.getPropertyValue('--star-gold').trim(),
+        rootStyles.getPropertyValue('--positive').trim()
+      ].filter(Boolean);
+
+      const pieces = [];
+      for (let i = 0; i < pieceCount; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10,
+          color: palette[i % palette.length]
+        });
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      let frame = 0;
+      function tick() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (let i = 0; i < pieces.length; i++) {
+          const p = pieces[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.rot += p.vRot;
+          if (p.y < canvas.height + 30) alive = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        if (alive && frame < 150) {
+          confettiAnimId = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiAnimId = null;
+        }
+      }
+      confettiAnimId = requestAnimationFrame(tick);
+    }
+
+    // =========================================================
+    // 7. VIEW ROUTING & RENDERING
+    // =========================================================
+    function showView(viewId) {
+      ['view-welcome', 'view-hub', 'view-arena', 'view-summary'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('is-hidden', id !== viewId);
+      });
+      const homeBtn = document.getElementById('btn-home-nav');
+      if (homeBtn) {
+        homeBtn.classList.toggle('is-hidden', viewId === 'view-welcome' || viewId === 'view-hub');
+      }
+    }
+
+    function updateHud() {
+      const namePill = document.getElementById('hud-player-pill');
+      const nameSpan = document.getElementById('hud-player-name');
+      const starsSpan = document.getElementById('hud-stars-count');
+      const soundIcon = document.getElementById('sound-icon');
+
+      if (namePill && nameSpan) {
+        if (appState.studentName) {
+          namePill.classList.remove('is-hidden');
+          nameSpan.textContent = appState.studentName;
+        } else {
+          namePill.classList.add('is-hidden');
+        }
+      }
+      if (starsSpan) starsSpan.textContent = toFa(appState.totalStars);
+      if (soundIcon) {
+        soundIcon.setAttribute('data-lucide', appState.soundEnabled ? 'volume-2' : 'volume-x');
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function renderWelcomePreview() {
+      const ul = document.getElementById('welcome-chapter-preview');
+      if (!ul) return;
+      ul.innerHTML = CHAPTERS.map(ch => `
+        <li class="overview-item">
+          <span>${ch.title}</span>
+          <span class="chapter-num-badge" style="background:${ch.colorVar};">${toFa(20)} سوال</span>
+        </li>
+      `).join('');
+    }
+
+    function renderHub() {
+      document.body.setAttribute('data-theme', 'ch1');
+      const greeting = document.getElementById('hub-greeting');
+      const summary = document.getElementById('hub-overall-summary');
+      const overallFill = document.getElementById('overall-progress-fill');
+      const grid = document.getElementById('chapters-grid');
+
+      let totalDone = 0;
+      CHAPTERS.forEach(ch => {
+        const st = ensureChapterState(ch.id);
+        totalDone += Object.keys(st.results || {}).length;
+      });
+
+      if (greeting) {
+        greeting.textContent = `سلام ${appState.studentName || 'قهرمان'}! یک فصل را انتخاب کن`;
+      }
+      if (summary) {
+        summary.textContent = `مجموع پیشرفت: ${toFa(totalDone)} از ۱۶۰ سوال پاسخ داده شده • ${toFa(appState.totalStars)} ستاره کسب شده`;
+      }
+      if (overallFill) {
+        overallFill.style.width = `${Math.round((totalDone / 160) * 100)}%`;
+      }
+
+      if (grid) {
+        grid.innerHTML = CHAPTERS.map(ch => {
+          const st = ensureChapterState(ch.id);
+          const results = st.results || {};
+          const doneCount = Object.keys(results).length;
+          const solvedCount = Object.values(results).filter(r => r === 'solved').length;
+          const pct = Math.round((doneCount / 20) * 100);
+          return `
+            <button type="button" class="chapter-card" onclick="openChapter(${ch.id})">
+              <div class="chapter-top">
+                <span class="chapter-num-badge" style="background:${ch.colorVar};">فصل ${toFa(ch.id)}</span>
+                <span class="chapter-icon-wrap" style="color:${ch.colorVar};">
+                  <i data-lucide="${ch.icon}" width="22" height="22" aria-hidden="true"></i>
+                </span>
+              </div>
+              <div>
+                <h3 class="chapter-title">${ch.title.replace(/^فصل\s+[۰-۹]+:\s*/, '')}</h3>
+                <p class="chapter-desc">${ch.desc}</p>
+              </div>
+              <div>
+                <div class="progress-track" style="margin-bottom: 8px;">
+                  <div class="progress-fill" style="width: ${pct}%; background: ${ch.colorVar};"></div>
+                </div>
+                <div class="chapter-footer">
+                  <span>${toFa(doneCount)} از ۲۰ سوال</span>
+                  <span>⭐ ${toFa(solvedCount)} ستاره</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderQuestion() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      questionLocked = false;
+      chancesLeft = 2;
+
+      const ch = CHAPTERS.find(c => c.id === activeChapterId) || CHAPTERS[0];
+      document.body.setAttribute('data-theme', ch.theme);
+
+      const questions = QUESTION_BANK[activeChapterId];
+      const qObj = questions[activeQuestionIdx];
+      const chState = ensureChapterState(activeChapterId);
+      const results = chState.results || {};
+
+      // Header info
+      const badge = document.getElementById('arena-chapter-badge');
+      const title = document.getElementById('arena-chapter-title');
+      const progFill = document.getElementById('chapter-progress-fill');
+      if (badge) badge.textContent = `فصل ${toFa(ch.id)}`;
+      if (title) title.textContent = ch.title;
+      if (progFill) {
+        const doneCount = Object.keys(results).length;
+        progFill.style.width = `${Math.round((doneCount / questions.length) * 100)}%`;
+      }
+
+      // Chances reset
+      const h1 = document.getElementById('chance-1');
+      const h2 = document.getElementById('chance-2');
+      if (h1) h1.classList.remove('lost');
+      if (h2) h2.classList.remove('lost');
+
+      // Question dots
+      const dotsEl = document.getElementById('q-dots-strip');
+      if (dotsEl) {
+        dotsEl.innerHTML = questions.map((_, idx) => {
+          let cls = 'q-dot';
+          if (idx === activeQuestionIdx) cls += ' current';
+          else if (results[idx] === 'solved') cls += ' solved';
+          else if (results[idx] === 'failed') cls += ' failed';
+          return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})" aria-label="سوال ${toFa(idx + 1)}">${toFa(idx + 1)}</button>`;
+        }).join('');
+      }
+
+      // Prompt & type
+      const typeTag = document.getElementById('q-type-tag');
+      const numLabel = document.getElementById('q-num-label');
+      const promptEl = document.getElementById('question-prompt');
+      if (typeTag) typeTag.textContent = qObj.type;
+      if (numLabel) numLabel.textContent = `سوال ${toFa(activeQuestionIdx + 1)} از ${toFa(questions.length)}`;
+      if (promptEl) promptEl.innerHTML = qObj.q.replace(/\n/g, '<br>');
+
+      // Visual
+      const stage = document.getElementById('question-stage');
+      const visBox = document.getElementById('visual-box');
+      if (stage && visBox) {
+        if (typeof qObj.vis === 'function') {
+          stage.classList.remove('no-visual');
+          visBox.classList.remove('is-hidden');
+          visBox.innerHTML = qObj.vis();
+        } else {
+          stage.classList.add('no-visual');
+          visBox.classList.add('is-hidden');
+          visBox.innerHTML = '';
+        }
+      }
+
+      // Options
+      const letters = ['الف', 'ب', 'ج', 'د'];
+      const optGrid = document.getElementById('options-grid');
+      if (optGrid) {
+        optGrid.innerHTML = qObj.opts.map((optText, idx) => `
+          <button type="button" class="option-btn" id="opt-btn-${idx}" onclick="submitAnswer(${idx}, this)">
+            <span class="opt-letter">${letters[idx]}</span>
+            <span>${optText}</span>
+          </button>
+        `).join('');
+      }
+
+      // Feedback banner
+      const fb = document.getElementById('feedback-banner');
+      const nextBtn = document.getElementById('btn-next-q');
+      if (fb) {
+        fb.className = 'feedback-banner hidden';
+      }
+      if (nextBtn) nextBtn.classList.add('is-hidden');
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function showChapterSummary() {
+      const ch = CHAPTERS.find(c => c.id === activeChapterId) || CHAPTERS[0];
+      const chState = ensureChapterState(activeChapterId);
+      const solved = Object.values(chState.results || {}).filter(v => v === 'solved').length;
+
+      const sTitle = document.getElementById('summary-title');
+      const sScore = document.getElementById('summary-score');
+      const sSub = document.getElementById('summary-sub');
+      if (sTitle) sTitle.textContent = `آفرین ${appState.studentName}! ${ch.title} به پایان رسید`;
+      if (sScore) sScore.textContent = `${toFa(solved)} از ۲۰ ستاره`;
+      if (sSub) {
+        sSub.textContent = solved >= 16
+          ? `فوق‌العاده بود! تسلط عالی روی همه مفاهیم این فصل نشان دادی.`
+          : `عالی تلاش کردی! می‌توانی سوال‌هایی که نیاز به تمرین بیشتر دارند را دوباره مرور کنی.`;
+      }
+
+      showView('view-summary');
+      playTone('celebrate');
+      launchConfetti(90);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================
+    // 8. HOISTED EVENT HANDLERS
+    // =========================================================
+    function startAdventure(ev) {
+      if (ev) ev.preventDefault();
+      const input = document.getElementById('student-name-input');
+      const errEl = document.getElementById('name-error-msg');
+      if (!input) return;
+      const val = input.value.trim();
+      if (val.length < 2) {
+        if (errEl) errEl.textContent = `لطفاً نام خود را با حداقل ۲ حرف وارد کن تا وارد بازی شویم.`;
+        input.focus();
+        return;
+      }
+      if (errEl) errEl.textContent = '';
+      appState.studentName = val;
+      saveAppState();
+      renderHub();
+      showView('view-hub');
+    }
+
+    function goHomeHub() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      renderHub();
+      showView('view-hub');
+    }
+
+    function openChapter(chId) {
+      activeChapterId = chId;
+      const chState = ensureChapterState(chId);
+      const questions = QUESTION_BANK[chId];
+      // Find first unanswered or resume currentIdx
+      let idx = chState.currentIdx || 0;
+      if (idx >= questions.length) idx = 0;
+      activeQuestionIdx = idx;
+      showView('view-arena');
+      renderQuestion();
+    }
+
+    function jumpToQuestion(idx) {
+      activeQuestionIdx = idx;
+      const chState = ensureChapterState(activeChapterId);
+      chState.currentIdx = idx;
+      saveAppState();
+      renderQuestion();
+    }
+
+    function submitAnswer(chosenIdx, btnEl) {
+      if (questionLocked) return;
+      const questions = QUESTION_BANK[activeChapterId];
+      const qObj = questions[activeQuestionIdx];
+      const chState = ensureChapterState(activeChapterId);
+      const fb = document.getElementById('feedback-banner');
+      const fbText = document.getElementById('feedback-text');
+      const nextBtn = document.getElementById('btn-next-q');
+
+      if (chosenIdx === qObj.ans) {
+        questionLocked = true;
+        if (btnEl) btnEl.classList.add('is-correct');
+        document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+        chState.results[activeQuestionIdx] = 'solved';
+        chState.currentIdx = Math.min(activeQuestionIdx + 1, questions.length - 1);
+        saveAppState();
+
+        if (fb && fbText) {
+          fb.className = 'feedback-banner success';
+          fbText.textContent = `آفرین ${appState.studentName}! پاسخ درست است — ${qObj.exp}`;
+        }
+        if (nextBtn) nextBtn.classList.add('is-hidden');
+
+        playTone('correct');
+        spawnFlyingStars(btnEl, 3);
+        launchConfetti(35);
+
+        // Auto-advance on correct answer
+        autoAdvanceTimer = setTimeout(() => {
+          nextQuestion();
+        }, 1450);
+      } else {
+        chancesLeft -= 1;
+        if (btnEl) {
+          btnEl.classList.add('is-wrong');
+          btnEl.disabled = true;
+        }
+        const qCard = document.getElementById('question-card');
+        if (qCard) {
+          qCard.classList.remove('shake-anim');
+          void qCard.offsetWidth;
+          qCard.classList.add('shake-anim');
+        }
+        playTone('wrong');
+
+        if (chancesLeft === 1) {
+          const h2 = document.getElementById('chance-2');
+          if (h2) h2.classList.add('lost');
+          if (fb && fbText) {
+            fb.className = 'feedback-banner warning';
+            fbText.textContent = `دوباره دقت کن! ۱ شانس دیگر داری.`;
+          }
+        } else {
+          questionLocked = true;
+          const h1 = document.getElementById('chance-1');
+          if (h1) h1.classList.add('lost');
+          document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+          const rightBtn = document.getElementById(`opt-btn-${qObj.ans}`);
+          if (rightBtn) rightBtn.classList.add('is-correct');
+
+          chState.results[activeQuestionIdx] = 'failed';
+          chState.currentIdx = Math.min(activeQuestionIdx + 1, questions.length - 1);
+          saveAppState();
+
+          if (fb && fbText) {
+            fb.className = 'feedback-banner error';
+            fbText.textContent = `شانس‌ها تمام شد! پاسخ درست: «${qObj.opts[qObj.ans]}» — ${qObj.exp}`;
+          }
+          if (nextBtn) nextBtn.classList.remove('is-hidden');
+        }
+      }
+    }
+
+    function nextQuestion() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      const questions = QUESTION_BANK[activeChapterId];
+      if (activeQuestionIdx + 1 < questions.length) {
+        activeQuestionIdx += 1;
+        const chState = ensureChapterState(activeChapterId);
+        chState.currentIdx = activeQuestionIdx;
+        saveAppState();
+        renderQuestion();
+      } else {
+        showChapterSummary();
+      }
+    }
+
+    function replayCurrentChapter() {
+      activeQuestionIdx = 0;
+      const chState = ensureChapterState(activeChapterId);
+      chState.currentIdx = 0;
+      saveAppState();
+      showView('view-arena');
+      renderQuestion();
+    }
+
+    function changeStudentName() {
+      const input = document.getElementById('student-name-input');
+      if (input) input.value = appState.studentName || '';
+      showView('view-welcome');
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i><span>مطمئنی؟ دوباره کلیک کن</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>شروع دوباره کل بازی</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>شروع دوباره کل بازی</span>`;
+      appState.chapters = {};
+      appState.totalStars = 0;
+      saveAppState();
+      renderHub();
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      saveAppState();
+    }
+
+    // =========================================================
+    // 9. INITIALIZATION
+    // =========================================================
+    async function initApp() {
+      renderWelcomePreview();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              studentName: saved.studentName || '',
+              soundEnabled: saved.soundEnabled !== undefined ? saved.soundEnabled : true,
+              totalStars: saved.totalStars || 0,
+              chapters: saved.chapters || {}
+            };
+          }
+        }
+      } catch (e) {
+        // Proceed with fresh state
+      }
+
+      recalcStars();
+      updateHud();
+
+      if (appState.studentName) {
+        renderHub();
+        showView('view-hub');
+      } else {
+        showView('view-welcome');
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./service-worker.js').catch(function (error) {
+          console.warn('ثبت نسخه آفلاین انجام نشد:', error);
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>
