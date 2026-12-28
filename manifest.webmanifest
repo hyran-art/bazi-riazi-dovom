@@ -1,0 +1,21 @@
+{
+  "name": "ماجراجویی عددهای سه‌رقمی | فصل ۴ ریاضی دوم دبستان",
+  "short_name": "بازی عددهای سه‌رقمی",
+  "description": "بازی آموزشی تعاملی فصل چهارم ریاضی دوم دبستان",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fef7ff",
+  "theme_color": "#c2207f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
