@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bazi-riazi-fasl4-v2';
+const CACHE_NAME = 'bazi-riazi-fasl4-v3';
 const CORE_ASSETS = [
   new URL('./index.html', self.registration.scope).href,
   new URL('./manifest.webmanifest', self.registration.scope).href,
@@ -32,14 +32,13 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const pageUrl = new URL('./index.html', self.registration.scope).href;
-      const cachedPage = await cache.match(pageUrl);
-      if (cachedPage) return cachedPage;
       try {
-        const response = await fetch(request);
+        const response = await fetch(request, { cache: 'no-store' });
         if (response && response.ok) await cache.put(pageUrl, response.clone());
         return response;
       } catch (error) {
-        return Response.error();
+        const cachedPage = await cache.match(pageUrl);
+        return cachedPage || Response.error();
       }
     })());
     return;
