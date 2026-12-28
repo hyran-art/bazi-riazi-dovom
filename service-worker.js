@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bazi-riazi-suite-v4';
+const CACHE_NAME = 'bazi-riazi-suite-v5';
 const CORE_ASSETS = [
   new URL('./index.html', self.registration.scope).href,
   new URL('./bazi-jame-riazi-dovom.html', self.registration.scope).href,
