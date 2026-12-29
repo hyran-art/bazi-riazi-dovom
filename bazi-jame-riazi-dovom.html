@@ -1113,11 +1113,11 @@
           <div>
             <div class="q-meta-row">
               <span id="q-type-tag" class="q-type-tag">الگویابی</span>
-              <span id="q-num-label" class="q-num-label">سوال ۱ از ۲۰</span>
+              <span id="q-num-label" class="q-num-label">سوال ۱ از ۲۵</span>
             </div>
             <h3 id="question-prompt" class="question-prompt">متن سوال</h3>
 
-            <div id="options-grid" class="options-grid"></div>
+            <div id="hint-area" style="margin:12px 0;"></div><div id="activity-area" style="margin:12px 0;"></div><div id="options-grid" class="options-grid"></div>
 
             <div id="feedback-banner" class="feedback-banner hidden" role="status" aria-live="polite">
               <span id="feedback-text"></span>
@@ -1706,6 +1706,19 @@
       ]
     };
 
+    // ۴۰ فعالیت عملی افزوده‌شده: ۵ فعالیت برای هر فصل
+    const PRACTICAL_QUESTIONS = {
+      1: [{"type":"فعالیت عملی","q":"عقربه‌های ساعت را روی ۴:۰۰ تنظیم کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"ساعت‌شمار را روی ۴ و دقیقه‌شمار را روی ۱۲ بگذار.","activity":{"name":"ساعت‌ساز کوچک","kind":"clock","min":0,"max":720,"target":240,"step":5,"unit":"دقیقه از نیمه‌شب"}},{"type":"فعالیت عملی","q":"روی چرتکه عدد ۴۷ را بساز.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"۴ مهره در دهگان و ۷ مهره در یکان لازم است.","activity":{"name":"چرتکه‌ساز","kind":"abacus","min":0,"max":99,"target":47,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"از ۲۳ شروع کن و ۵ خانه جلو برو.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"با هر حرکت یک واحد به عدد اضافه می‌شود.","activity":{"name":"حرکت روی محور","kind":"axis","min":0,"max":50,"target":28,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"ساعت را روی ۶:۳۰ تنظیم کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"۳۰ دقیقه یعنی عقربه بزرگ روی ۶ قرار می‌گیرد.","activity":{"name":"نیم‌ساعت جلوتر","kind":"clock","min":0,"max":720,"target":390,"step":5,"unit":"دقیقه از نیمه‌شب"}},{"type":"فعالیت عملی","q":"عدد ۸۲ را با مهره‌های چرتکه نمایش بده.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"۸ دهگان و ۲ یکان بساز.","activity":{"name":"ساخت عدد با چرتکه","kind":"abacus","min":0,"max":99,"target":82,"step":1,"unit":""}}],
+      2: [{"type":"فعالیت عملی","q":"از ۳۵ شروع کن و ۱۲ واحد جلو برو.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"اول ده‌تا جلو برو، بعد دو تا.","activity":{"name":"جمع روی محور","kind":"axis","min":0,"max":100,"target":47,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"از ۶۴ شروع کن و ۹ واحد عقب بیا.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"۹ خانه به سمت عددهای کوچک‌تر حرکت کن.","activity":{"name":"تفریق روی محور","kind":"axis","min":0,"max":100,"target":55,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"عدد ۲۸ را روی چرتکه بساز.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"۲ دهگان و ۸ یکان قرار بده.","activity":{"name":"چرتکه جمع","kind":"abacus","min":0,"max":99,"target":28,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"با سکه‌ها مبلغ ۳۵ را بساز.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"سه ده‌تایی و پنج یکی را کنار هم بگذار.","activity":{"name":"پول خرید","kind":"money","min":0,"max":100,"target":35,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"حاصل ۲۶ + ۱۸ را با حرکت روی محور پیدا کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"از ۲۶ شروع کن؛ ۱۸ خانه جلو برو.","activity":{"name":"جمع دو عدد","kind":"axis","min":0,"max":100,"target":44,"step":1,"unit":""}}],
+      3: [{"type":"فعالیت عملی","q":"تعداد گوشه‌های مثلث را مشخص کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"مثلث سه گوشه دارد.","activity":{"name":"رسم مثلث","kind":"shape","min":0,"max":8,"target":3,"step":1,"unit":"گوشه"}},{"type":"فعالیت عملی","q":"تعداد ضلع‌های مربع را مشخص کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"همه ضلع‌های مربع برابرند.","activity":{"name":"رسم مربع","kind":"shape","min":0,"max":8,"target":4,"step":1,"unit":"ضلع"}},{"type":"فعالیت عملی","q":"تعداد خط‌های تقارن مربع را مشخص کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"مربع چهار خط تقارن دارد.","activity":{"name":"تقارن","kind":"shape","min":0,"max":6,"target":4,"step":1,"unit":"خط تقارن"}},{"type":"فعالیت عملی","q":"تعداد ضلع‌های پنج‌ضلعی را نشان بده.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"به پیشوند «پنج» توجه کن.","activity":{"name":"پنج‌ضلعی","kind":"shape","min":0,"max":8,"target":5,"step":1,"unit":"ضلع"}},{"type":"فعالیت عملی","q":"طول هر ضلع ۳ سانتی‌متر است؛ محیط را روی خط‌کش مشخص کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"چهار ضلع مساوی را با هم جمع کن.","activity":{"name":"محیط مربع","kind":"axis","min":0,"max":30,"target":12,"step":1,"unit":"سانتی‌متر"}}],
+      4: [{"type":"فعالیت عملی","q":"عدد ۳۴۲ را روی چرتکه بساز.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"۳ صدگان، ۴ دهگان و ۲ یکان لازم است.","activity":{"name":"چرتکه سه‌رقمی","kind":"abacus","min":0,"max":999,"target":342,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"عدد ۵۶۰ را روی محور پیدا کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"از صدگان و دهگان کمک بگیر.","activity":{"name":"محور عددها","kind":"axis","min":0,"max":999,"target":560,"step":10,"unit":""}},{"type":"فعالیت عملی","q":"عدد ۴۰۷ را با چرتکه نمایش بده.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"۴ صدگان، صفر دهگان و ۷ یکان.","activity":{"name":"ارزش مکانی","kind":"abacus","min":0,"max":999,"target":407,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"ساعت را روی ۷:۱۵ تنظیم کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"یک ربع یعنی ۱۵ دقیقه.","activity":{"name":"ساعت","kind":"clock","min":0,"max":720,"target":435,"step":5,"unit":"دقیقه از نیمه‌شب"}},{"type":"فعالیت عملی","q":"عدد ۶۲۵ را روی محور مشخص کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"۶ صدگان و ۲ دهگان و ۵ یکان را در نظر بگیر.","activity":{"name":"ساخت عدد","kind":"axis","min":0,"max":999,"target":625,"step":5,"unit":""}}],
+      5: [{"type":"فعالیت عملی","q":"شکل را به دو قسمت مساوی تقسیم کن؛ تعداد قسمت‌ها را مشخص کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"نصف یعنی دو قسمت هم‌اندازه.","activity":{"name":"نصف شکل","kind":"fraction","min":1,"max":8,"target":2,"step":1,"unit":"قسمت مساوی"}},{"type":"فعالیت عملی","q":"برای نشان دادن یک‌چهارم، شکل را به چند قسمت مساوی تقسیم می‌کنی؟","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"چهار قسمت هم‌اندازه بساز.","activity":{"name":"یک‌چهارم","kind":"fraction","min":1,"max":8,"target":4,"step":1,"unit":"قسمت مساوی"}},{"type":"فعالیت عملی","q":"شکل را به چهار قسمت مساوی تقسیم کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"مخرج کسر تعداد کل قسمت‌هاست.","activity":{"name":"سه‌چهارم","kind":"fraction","min":1,"max":8,"target":4,"step":1,"unit":"قسمت مساوی"}},{"type":"فعالیت عملی","q":"یک مستطیل را به دو قسمت مساوی تقسیم کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"دو نیمه باید هم‌اندازه باشند.","activity":{"name":"تقسیم شکل","kind":"fraction","min":1,"max":8,"target":2,"step":1,"unit":"قسمت مساوی"}},{"type":"فعالیت عملی","q":"روی ساعت، ۱۵ دقیقه را نشان بده.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"یک‌چهارم ساعت ۱۵ دقیقه است.","activity":{"name":"ربع ساعت","kind":"clock","min":0,"max":720,"target":15,"step":5,"unit":"دقیقه از نیمه‌شب"}}],
+      6: [{"type":"فعالیت عملی","q":"با سکه‌ها مبلغ ۴۲ را بساز.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"چهار ده‌تایی و دو یکی.","activity":{"name":"ساخت مبلغ","kind":"money","min":0,"max":100,"target":42,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"مبلغ ۶۵ را با سکه‌ها نمایش بده.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"ده‌تایی‌ها و یکی‌ها را جداگانه بشمار.","activity":{"name":"پرداخت پول","kind":"money","min":0,"max":100,"target":65,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"از ۸۰، مقدار ۲۵ را کم کن و عدد باقی‌مانده را پیدا کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"۲۵ خانه به عقب برگرد.","activity":{"name":"باقی‌مانده","kind":"axis","min":0,"max":100,"target":55,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"مبلغ ۷۳ را با چرتکه نشان بده.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"۷ دهگان و ۳ یکان.","activity":{"name":"مقایسه مبلغ","kind":"abacus","min":0,"max":99,"target":73,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"مبلغ ۵۰ را انتخاب کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"پنج سکه ده‌تایی یا ترکیبی هم‌ارزش بساز.","activity":{"name":"دو روش پرداخت","kind":"money","min":0,"max":100,"target":50,"step":1,"unit":""}}],
+      7: [{"type":"فعالیت عملی","q":"نوار را به سه قسمت مساوی تقسیم کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"سه قسمت هم‌اندازه لازم است.","activity":{"name":"نمایش کسر","kind":"fraction","min":1,"max":8,"target":3,"step":1,"unit":"قسمت مساوی"}},{"type":"فعالیت عملی","q":"نصف ۱۸ مهره چندتاست؟ تعداد را تنظیم کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"۱۸ را به دو گروه مساوی تقسیم کن.","activity":{"name":"نصف تعداد","kind":"fraction","min":0,"max":20,"target":9,"step":1,"unit":"مهره"}},{"type":"فعالیت عملی","q":"عدد ۱۲ را در شمارش چوب‌خط مشخص کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"دو دسته پنج‌تایی و دو خط تکی.","activity":{"name":"چوب‌خط","kind":"chart","min":0,"max":20,"target":12,"step":1,"unit":"رأی"}},{"type":"فعالیت عملی","q":"ستون نمودار را برای ۸ رأی بالا ببر.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"هر خانه یک رأی را نشان می‌دهد.","activity":{"name":"نمودار","kind":"chart","min":0,"max":15,"target":8,"step":1,"unit":"رأی"}},{"type":"فعالیت عملی","q":"تعداد توپ‌های قرمز را مشخص کن؛ ۶ قرمز و ۲ آبی داریم.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"تعداد توپ‌های قرمز بیشتر است.","activity":{"name":"احتمال","kind":"chart","min":0,"max":10,"target":6,"step":1,"unit":"توپ"}}],
+      8: [{"type":"فعالیت عملی","q":"ستون سیب را تا عدد ۷ بالا ببر.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"هر پله یک واحد است.","activity":{"name":"نمودار ستونی","kind":"chart","min":0,"max":15,"target":7,"step":1,"unit":"عدد"}},{"type":"فعالیت عملی","q":"برای ۱۴ رأی، تعداد را تنظیم کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"دو دسته پنج‌تایی و چهار تکی.","activity":{"name":"چوب‌خط","kind":"chart","min":0,"max":20,"target":14,"step":1,"unit":"رأی"}},{"type":"فعالیت عملی","q":"ستون گروه اول ۹ و گروه دوم ۵ است؛ اختلاف را مشخص کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"از عدد بزرگ‌تر، عدد کوچک‌تر را کم کن.","activity":{"name":"مقایسه نمودار","kind":"chart","min":0,"max":15,"target":4,"step":1,"unit":"واحد"}},{"type":"فعالیت عملی","q":"نشانگر را روی عدد ۳۶ قرار بده.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"سه دهگان و شش یکان.","activity":{"name":"محور اعداد","kind":"axis","min":0,"max":50,"target":36,"step":1,"unit":""}},{"type":"فعالیت عملی","q":"تعداد کتاب‌های خوانده‌شده را روی ۱۱ تنظیم کن.","opts":[],"ans":0,"exp":"آفرین! فعالیت را درست انجام دادی.","hint":"ده‌تا و یکی را بشمار.","activity":{"name":"تکمیل داده","kind":"chart","min":0,"max":20,"target":11,"step":1,"unit":"کتاب"}}]
+    };
+    Object.keys(PRACTICAL_QUESTIONS).forEach(id => QUESTION_BANK[id].push(...PRACTICAL_QUESTIONS[id]));
+
     // =========================================================
     // 5. APP STATE & PERSISTENCE (notebookAppApi)
     // =========================================================
@@ -1725,19 +1738,19 @@
     function ensureChapterState(chId) {
       const key = String(chId);
       if (!appState.chapters[key]) {
-        appState.chapters[key] = { currentIdx: 0, results: {} };
+        appState.chapters[key] = { currentIdx: 0, results: {}, hintUsed: {} };
       }
+      if (!appState.chapters[key].hintUsed) appState.chapters[key].hintUsed = {};
       return appState.chapters[key];
     }
 
     function recalcStars() {
       let stars = 0;
       Object.values(appState.chapters).forEach(ch => {
-        Object.values(ch.results || {}).forEach(status => {
-          if (status === 'solved') stars += 1;
-        });
+        Object.values(ch.results || {}).forEach(status => { if (status === 'solved') stars += 1; });
+        stars -= Object.values(ch.hintUsed || {}).filter(Boolean).length;
       });
-      appState.totalStars = stars;
+      appState.totalStars = Math.max(0, stars);
     }
 
     async function saveAppState() {
@@ -1899,7 +1912,7 @@
       ul.innerHTML = CHAPTERS.map(ch => `
         <li class="overview-item">
           <span>${ch.title}</span>
-          <span class="chapter-num-badge" style="background:${ch.colorVar};">${toFa(20)} سوال</span>
+          <span class="chapter-num-badge" style="background:${ch.colorVar};">${toFa(25)} سوال</span>
         </li>
       `).join('');
     }
@@ -1921,10 +1934,10 @@
         greeting.textContent = `سلام ${appState.studentName || 'قهرمان'}! یک فصل را انتخاب کن`;
       }
       if (summary) {
-        summary.textContent = `مجموع پیشرفت: ${toFa(totalDone)} از ۱۶۰ سوال پاسخ داده شده • ${toFa(appState.totalStars)} ستاره کسب شده`;
+        summary.textContent = `مجموع پیشرفت: ${toFa(totalDone)} از ۲۰۰ سوال پاسخ داده شده • ${toFa(appState.totalStars)} ستاره کسب شده`;
       }
       if (overallFill) {
-        overallFill.style.width = `${Math.round((totalDone / 160) * 100)}%`;
+        overallFill.style.width = `${Math.round((totalDone / 200) * 100)}%`;
       }
 
       if (grid) {
@@ -1933,7 +1946,7 @@
           const results = st.results || {};
           const doneCount = Object.keys(results).length;
           const solvedCount = Object.values(results).filter(r => r === 'solved').length;
-          const pct = Math.round((doneCount / 20) * 100);
+          const pct = Math.round((doneCount / 25) * 100);
           return `
             <button type="button" class="chapter-card" onclick="openChapter(${ch.id})">
               <div class="chapter-top">
@@ -1951,7 +1964,7 @@
                   <div class="progress-fill" style="width: ${pct}%; background: ${ch.colorVar};"></div>
                 </div>
                 <div class="chapter-footer">
-                  <span>${toFa(doneCount)} از ۲۰ سوال</span>
+                  <span>${toFa(doneCount)} از ۲۵ سوال</span>
                   <span>⭐ ${toFa(solvedCount)} ستاره</span>
                 </div>
               </div>
@@ -2030,10 +2043,18 @@
         }
       }
 
+      // راهنمای سؤال و فعالیت عملی
+      const hintArea = document.getElementById('hint-area');
+      if (hintArea) hintArea.innerHTML = renderHintControl(qObj, chState);
+      const activityArea = document.getElementById('activity-area');
+      const isActivity = !!qObj.activity;
+      if (activityArea) activityArea.innerHTML = isActivity ? renderActivity(qObj.activity) : '';
+
       // Options
       const letters = ['الف', 'ب', 'ج', 'د'];
       const optGrid = document.getElementById('options-grid');
       if (optGrid) {
+        optGrid.classList.toggle('is-hidden', isActivity);
         optGrid.innerHTML = qObj.opts.map((optText, idx) => `
           <button type="button" class="option-btn" id="opt-btn-${idx}" onclick="submitAnswer(${idx}, this)">
             <span class="opt-letter">${letters[idx]}</span>
@@ -2062,7 +2083,7 @@
       const sScore = document.getElementById('summary-score');
       const sSub = document.getElementById('summary-sub');
       if (sTitle) sTitle.textContent = `آفرین ${appState.studentName}! ${ch.title} به پایان رسید`;
-      if (sScore) sScore.textContent = `${toFa(solved)} از ۲۰ ستاره`;
+      if (sScore) sScore.textContent = `${toFa(solved)} از ۲۵ سؤال درست`;
       if (sSub) {
         sSub.textContent = solved >= 16
           ? `فوق‌العاده بود! تسلط عالی روی همه مفاهیم این فصل نشان دادی.`
@@ -2073,6 +2094,73 @@
       playTone('celebrate');
       launchConfetti(90);
       if (window.lucide) window.lucide.createIcons();
+    }
+
+
+    function renderHintControl(qObj, chState) {
+      const used = !!(chState.hintUsed && chState.hintUsed[activeQuestionIdx]);
+      return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn btn-ghost" onclick="showQuestionHint()" '+(used || appState.totalStars < 1 ? 'disabled' : '')+'>💡 راهنمایی (۱ ستاره)</button><span id="hint-message" style="font-weight:700;color:var(--secondary)">'+(used ? 'راهنمای این سؤال قبلاً دریافت شده است.' : 'اگر کمک خواستی، یک ستاره خرج کن.')+'</span></div>';
+    }
+    function getQuestionHint(q) {
+      if (q.hint) return q.hint;
+      const t=q.type||'';
+      if(t.includes('ساعت')) return 'به عقربه کوچک (ساعت‌شمار) و عقربه بزرگ (دقیقه‌شمار) دقت کن؛ هر عدد روی صفحه ساعت ۵ دقیقه است.';
+      if(t.includes('چرتکه')||t.includes('ارزش مکانی')) return 'مهره‌های هر ستون ارزش جداگانه دارند؛ صدگان، دهگان و یکان را بررسی کن.';
+      if(t.includes('محور')) return 'حرکت به راست یعنی عدد بزرگ‌تر و حرکت به چپ یعنی عدد کوچک‌تر.';
+      if(t.includes('کسر')) return 'اول تعداد قسمت‌های مساوی کل شکل را پیدا کن؛ بعد قسمت‌های خواسته‌شده را بشمار.';
+      if(t.includes('نمودار')||t.includes('چوب‌خط')) return 'ارتفاع ستون یا دسته‌های پنج‌تایی را با دقت بشمار.';
+      if(t.includes('شکل')||t.includes('ضلع')||t.includes('تقارن')) return 'گوشه‌ها و ضلع‌ها را یکی‌یکی بشمار و دو طرف شکل را مقایسه کن.';
+      if(t.includes('جمع')) return 'می‌توانی عددها را به دهگان و یکان خرد کنی و مرحله‌به‌مرحله جمع بزنی.';
+      if(t.includes('تفریق')) return 'از عدد شروع کن و به اندازه عدد دوم به عقب برگرد.';
+      if(t.includes('تقریب')) return 'به رقم یکان نگاه کن تا بفهمی عدد به کدام دهگان نزدیک‌تر است.';
+      return 'صورت سؤال را دوباره بخوان، داده‌های مهم را پیدا کن و مسئله را به قدم‌های کوچک‌تر تقسیم کن.';
+    }
+    function showQuestionHint() {
+      const st=ensureChapterState(activeChapterId);
+      if(st.hintUsed[activeQuestionIdx] || appState.totalStars<1) return;
+      st.hintUsed[activeQuestionIdx]=true;
+      const q=QUESTION_BANK[activeChapterId][activeQuestionIdx];
+      const msg=document.getElementById('hint-message');
+      if(msg) msg.textContent='💡 '+getQuestionHint(q);
+      const btn=document.querySelector('#hint-area button'); if(btn) btn.disabled=true;
+      saveAppState();
+    }
+    function activityText(a,v) {
+      if(a.kind==='clock') return '🕒 '+toFa(Math.floor(v/60)%12||12)+':'+toFa(String(v%60).padStart(2,'0'));
+      if(a.kind==='abacus') return '🧮 چرتکه: '+toFa(v);
+      if(a.kind==='axis') return '↔️ عدد انتخاب‌شده: '+toFa(v);
+      if(a.kind==='fraction') return '🍕 قسمت‌های مساوی: '+toFa(v);
+      if(a.kind==='money') return '🪙 مبلغ: '+toFa(v);
+      if(a.kind==='chart') return '📊 مقدار: '+toFa(v);
+      return '✏️ '+toFa(v)+' '+(a.unit||'');
+    }
+    function renderActivity(a) {
+      const initial=Math.round((a.min+a.max)/2);
+      return '<div class="glass-card" style="padding:16px;background:var(--primary-container)"><strong>🎯 '+a.name+'</strong><p style="margin:6px 0 12px">نشانگر را بکش و روی پاسخ خودت قرار بده:</p><div id="activity-preview" style="font-size:1.35rem;font-weight:900;text-align:center;margin:10px">'+activityText(a,initial)+'</div><input id="activity-slider" type="range" min="'+a.min+'" max="'+a.max+'" step="'+a.step+'" value="'+initial+'" style="width:100%;accent-color:var(--primary)" oninput="updateActivityPreview()"><div style="display:flex;justify-content:space-between;font-size:.8rem"><span>'+toFa(a.min)+'</span><span>'+toFa(a.max)+'</span></div><button type="button" class="btn btn-primary" style="margin-top:12px" onclick="submitActivity()">بررسی پاسخ من ✓</button></div>';
+    }
+    function updateActivityPreview() {
+      const a=QUESTION_BANK[activeChapterId][activeQuestionIdx].activity;
+      const el=document.getElementById('activity-slider'), preview=document.getElementById('activity-preview');
+      if(el&&preview) preview.textContent=activityText(a,Number(el.value));
+    }
+    function submitActivity() {
+      if(questionLocked) return;
+      const q=QUESTION_BANK[activeChapterId][activeQuestionIdx], a=q.activity;
+      const slider=document.getElementById('activity-slider'); if(!slider) return;
+      const fb=document.getElementById('feedback-banner'), msg=document.getElementById('feedback-text'), next=document.getElementById('btn-next-q');
+      if(Number(slider.value)===a.target) {
+        questionLocked=true;
+        const st=ensureChapterState(activeChapterId);
+        st.results[activeQuestionIdx]='solved';
+        st.currentIdx=Math.min(activeQuestionIdx+1,QUESTION_BANK[activeChapterId].length-1);
+        saveAppState();
+        if(fb&&msg){fb.className='feedback-banner success';msg.textContent='آفرین! درست انجام دادی 🌟';}
+        if(next) next.classList.remove('is-hidden');
+        playTone('correct'); launchConfetti(25);
+      } else {
+        if(fb&&msg){fb.className='feedback-banner warning';msg.textContent='هنوز درست نیست؛ نشانگر را جابه‌جا کن و دوباره تلاش کن.';}
+        playTone('wrong');
+      }
     }
 
     // =========================================================
