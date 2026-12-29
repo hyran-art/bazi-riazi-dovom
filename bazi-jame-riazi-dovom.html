@@ -1034,7 +1034,7 @@
 
         <div class="feature-chips">
           <span class="chip"><i data-lucide="layers" width="16" height="16" aria-hidden="true"></i> ۸ فصل با تم رنگی مجزا</span>
-          <span class="chip"><i data-lucide="help-circle" width="16" height="16" aria-hidden="true"></i> ۱۶۰ سوال استاندارد</span>
+          <span class="chip"><i data-lucide="help-circle" width="16" height="16" aria-hidden="true"></i> ۲۰۰ سوال (۲۵ سؤال در هر فصل)</span>
           <span class="chip"><i data-lucide="heart" width="16" height="16" aria-hidden="true"></i> ۲ شانس برای هر سوال</span>
           <span class="chip"><i data-lucide="award" width="16" height="16" aria-hidden="true"></i> پرواز ستاره و کاغذباران</span>
         </div>
@@ -1057,7 +1057,7 @@
         <div class="hub-header">
           <div>
             <h2 class="brand-title" id="hub-greeting">سلام! یک فصل را انتخاب کن</h2>
-            <p class="brand-sub" id="hub-overall-summary">مجموع پیشرفت: ۰ از ۱۶۰ سوال حل شده</p>
+            <p class="brand-sub" id="hub-overall-summary">مجموع پیشرفت: ۰ از ۲۰۰ سؤال حل‌شده</p>
             <p class="brand-sub" style="margin-top:6px;color:var(--primary);font-weight:800;">همهٔ ۸ فصل از ابتدا باز هستند؛ می‌توانی هر فصلی را مستقل و به دلخواه انتخاب کنی.</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
@@ -1745,7 +1745,7 @@
     }
 
     function recalcStars() {
-      let stars = 0;
+      let stars = 1; // یک ستارهٔ هدیه برای استفاده از اولین راهنما
       Object.values(appState.chapters).forEach(ch => {
         Object.values(ch.results || {}).forEach(status => { if (status === 'solved') stars += 1; });
         stars -= Object.values(ch.hintUsed || {}).filter(Boolean).length;
